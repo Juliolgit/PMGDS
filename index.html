@@ -1,0 +1,4062 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0b52808eb375288533d35dfe54449110 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: white; border: 1px solid #999;
+            padding: 10px 12px; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.2); font-family: Arial; font-size: 12px;">
+  <div style="font-weight:700; margin-bottom:6px;">PMGD – Capacidad por tecnología (MVA)</div>
+  <table style="border-collapse:collapse; font-size:12px;">
+    <thead><tr><th></th><th style="text-align:left; padding:4px 6px;">Tecnología</th><th style="text-align:right; padding:4px 6px;">PMGD</th><th style="text-align:right; padding:4px 6px;">MVA</th></tr></thead>
+    <tbody><tr><td style='padding:4px 6px'><img src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2720%27%20height%3D%2720%27%20viewBox%3D%270%200%2020%2020%27%3E%3Ccircle%20cx%3D%2710.0%27%20cy%3D%2710.0%27%20r%3D%279.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2710.0%27%20cy%3D%2710.0%27%20r%3D%273.5999999999999996%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E' width='18' height='18'/></td><td style='padding:4px 6px'>Solar</td><td style='padding:4px 6px; text-align:right'>56</td><td style='padding:4px 6px; text-align:right'>235.71</td></tr><tr><td style='padding:4px 6px'><img src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2720%27%20height%3D%2720%27%20viewBox%3D%270%200%2020%2020%27%3E%3Ccircle%20cx%3D%2710.0%27%20cy%3D%2710.0%27%20r%3D%279.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M11.6%202.4c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E' width='18' height='18'/></td><td style='padding:4px 6px'>Gas</td><td style='padding:4px 6px; text-align:right'>5</td><td style='padding:4px 6px; text-align:right'>18.70</td></tr><tr><td style='padding:4px 6px'><img src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2720%27%20height%3D%2720%27%20viewBox%3D%270%200%2020%2020%27%3E%3Ccircle%20cx%3D%2710.0%27%20cy%3D%2710.0%27%20r%3D%279.0%27%20fill%3D%27white%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%272.4%27%20y%3D%2710.4%27%20width%3D%2715.2%27%20height%3D%276.800000000000001%27%20fill%3D%27%236E6E6E%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3C/svg%3E' width='18' height='18'/></td><td style='padding:4px 6px'>Diesel</td><td style='padding:4px 6px; text-align:right'>3</td><td style='padding:4px 6px; text-align:right'>8.50</td></tr><tr><td style='padding:4px 6px'><img src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2720%27%20height%3D%2720%27%20viewBox%3D%270%200%2020%2020%27%3E%3Ccircle%20cx%3D%2710.0%27%20cy%3D%2710.0%27%20r%3D%279.0%27%20fill%3D%27white%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M10.0%202.0%20C10.0%202.0%2C%205.6000000000000005%209.0%2C%205.6000000000000005%2012.4%20a4.4%204.4%200%200%200%208.8%200%20C14.399999999999999%209.0%2C10.0%202.0%2C10.0%202.0%20Z%27%20fill%3D%27%230077FF%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3C/svg%3E' width='18' height='18'/></td><td style='padding:4px 6px'>Hidráulico</td><td style='padding:4px 6px; text-align:right'>3</td><td style='padding:4px 6px; text-align:right'>2.50</td></tr></tbody>
+    <tfoot><tr><td></td><td style="padding:6px 6px; font-weight:700">Total</td>
+      <td style="padding:6px 6px; text-align:right; font-weight:700">67</td>
+      <td style="padding:6px 6px; text-align:right; font-weight:700">265.41</td></tr></tfoot>
+  </table>
+</div>
+    
+            <div class="folium-map" id="map_0b52808eb375288533d35dfe54449110" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0b52808eb375288533d35dfe54449110 = L.map(
+                "map_0b52808eb375288533d35dfe54449110",
+                {
+                    center: [-32.86703382631128, -71.00397894844818],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d91da46730001b69bb91d27c34a4186b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d91da46730001b69bb91d27c34a4186b.addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            var feature_group_5cd4a6ccc348424bf546e6f2cee4609e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_a93ff5f79c45e820a5b336944f2738e3 = L.marker(
+                [-33.12906781980157, -71.55591596039275],
+                {
+}
+            ).addTo(feature_group_5cd4a6ccc348424bf546e6f2cee4609e);
+        
+    
+        var custom_icon_43205f20643c60096c6003417194115e = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%275.04%27%20y%3D%2721.84%27%20width%3D%2731.92%27%20height%3D%2714.280000000000001%27%20fill%3D%27%236E6E6E%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_a93ff5f79c45e820a5b336944f2738e3.setIcon(custom_icon_43205f20643c60096c6003417194115e);
+        
+    
+        var popup_0d10236052450e80d17911efb8000497 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4229bef14992cbe106934f06cec81254 = $(`<div id="html_4229bef14992cbe106934f06cec81254" style="width: 100.0%; height: 100.0%;"><b>PMGD_Curauma</b><br><b>Tipo:</b> Diesel<br><b>Capacidad:</b> 2.50 MVA</div>`)[0];
+                popup_0d10236052450e80d17911efb8000497.setContent(html_4229bef14992cbe106934f06cec81254);
+            
+        
+
+        marker_a93ff5f79c45e820a5b336944f2738e3.bindPopup(popup_0d10236052450e80d17911efb8000497)
+        ;
+
+        
+    
+    
+            marker_a93ff5f79c45e820a5b336944f2738e3.bindTooltip(
+                `<div>
+                     PMGD_Curauma · Diesel · 2.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2a469c1eda52197f930146572793e319 = L.marker(
+                [-32.7437444925735, -70.78470058812054],
+                {
+}
+            ).addTo(feature_group_5cd4a6ccc348424bf546e6f2cee4609e);
+        
+    
+        var custom_icon_1f534e38f3a6952ad3637679786b5d48 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%275.04%27%20y%3D%2721.84%27%20width%3D%2731.92%27%20height%3D%2714.280000000000001%27%20fill%3D%27%236E6E6E%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_2a469c1eda52197f930146572793e319.setIcon(custom_icon_1f534e38f3a6952ad3637679786b5d48);
+        
+    
+        var popup_b66a85986d1d4d10a093ae96c53c33f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3d0e75ec916858ae14e0aa30ea2fc280 = $(`<div id="html_3d0e75ec916858ae14e0aa30ea2fc280" style="width: 100.0%; height: 100.0%;"><b>PMGD_Central_Cortes</b><br><b>Tipo:</b> Diesel<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_b66a85986d1d4d10a093ae96c53c33f6.setContent(html_3d0e75ec916858ae14e0aa30ea2fc280);
+            
+        
+
+        marker_2a469c1eda52197f930146572793e319.bindPopup(popup_b66a85986d1d4d10a093ae96c53c33f6)
+        ;
+
+        
+    
+    
+            marker_2a469c1eda52197f930146572793e319.bindTooltip(
+                `<div>
+                     PMGD_Central_Cortes · Diesel · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_93ba93db42896956fc4a1462e325efb5 = L.marker(
+                [-33.09306916645446, -71.59000756580812],
+                {
+}
+            ).addTo(feature_group_5cd4a6ccc348424bf546e6f2cee4609e);
+        
+    
+        var custom_icon_d0314d196a94ecc095c9e93f5f284d36 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%275.04%27%20y%3D%2721.84%27%20width%3D%2731.92%27%20height%3D%2714.280000000000001%27%20fill%3D%27%236E6E6E%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%236E6E6E%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_93ba93db42896956fc4a1462e325efb5.setIcon(custom_icon_d0314d196a94ecc095c9e93f5f284d36);
+        
+    
+        var popup_1f9d2c72d4f470664cd0f329df76e1e3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_185377c224700ea3a9fca36cb23638d1 = $(`<div id="html_185377c224700ea3a9fca36cb23638d1" style="width: 100.0%; height: 100.0%;"><b>PMGD EGIDO</b><br><b>Tipo:</b> Diesel<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_1f9d2c72d4f470664cd0f329df76e1e3.setContent(html_185377c224700ea3a9fca36cb23638d1);
+            
+        
+
+        marker_93ba93db42896956fc4a1462e325efb5.bindPopup(popup_1f9d2c72d4f470664cd0f329df76e1e3)
+        ;
+
+        
+    
+    
+            marker_93ba93db42896956fc4a1462e325efb5.bindTooltip(
+                `<div>
+                     PMGD EGIDO · Diesel · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5cd4a6ccc348424bf546e6f2cee4609e.addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            var feature_group_f971ed73dd40991feb03c0a2832447a0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_9e9d94cc6dcd623df8e3a95b0072e400 = L.marker(
+                [-33.08774681347025, -71.63946055072346],
+                {
+}
+            ).addTo(feature_group_f971ed73dd40991feb03c0a2832447a0);
+        
+    
+        var custom_icon_9112a2f630abfa3df1a680a5a1e5c6b3 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M24.36%205.04c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_9e9d94cc6dcd623df8e3a95b0072e400.setIcon(custom_icon_9112a2f630abfa3df1a680a5a1e5c6b3);
+        
+    
+        var popup_2cadde84d1080350f0a8eb95043f2734 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a602706a6f3e5df3004e215a1bca75e3 = $(`<div id="html_a602706a6f3e5df3004e215a1bca75e3" style="width: 100.0%; height: 100.0%;"><b>PMGD_Central_El_Molle</b><br><b>Tipo:</b> Gas<br><b>Capacidad:</b> 4.00 MVA</div>`)[0];
+                popup_2cadde84d1080350f0a8eb95043f2734.setContent(html_a602706a6f3e5df3004e215a1bca75e3);
+            
+        
+
+        marker_9e9d94cc6dcd623df8e3a95b0072e400.bindPopup(popup_2cadde84d1080350f0a8eb95043f2734)
+        ;
+
+        
+    
+    
+            marker_9e9d94cc6dcd623df8e3a95b0072e400.bindTooltip(
+                `<div>
+                     PMGD_Central_El_Molle · Gas · 4.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f3cd236b002a2ac25e34e171acb72847 = L.marker(
+                [-32.92896410641624, -71.4922246895154],
+                {
+}
+            ).addTo(feature_group_f971ed73dd40991feb03c0a2832447a0);
+        
+    
+        var custom_icon_010135ed77138ac96031a83b7397edd3 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M24.36%205.04c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_f3cd236b002a2ac25e34e171acb72847.setIcon(custom_icon_010135ed77138ac96031a83b7397edd3);
+        
+    
+        var popup_4d85d4527aa668c98b3c19f2b8a43ddb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b06ecb493bf0f72ca16c035b9957db7 = $(`<div id="html_8b06ecb493bf0f72ca16c035b9957db7" style="width: 100.0%; height: 100.0%;"><b>PMGD_Lipigas_Concon</b><br><b>Tipo:</b> Gas<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_4d85d4527aa668c98b3c19f2b8a43ddb.setContent(html_8b06ecb493bf0f72ca16c035b9957db7);
+            
+        
+
+        marker_f3cd236b002a2ac25e34e171acb72847.bindPopup(popup_4d85d4527aa668c98b3c19f2b8a43ddb)
+        ;
+
+        
+    
+    
+            marker_f3cd236b002a2ac25e34e171acb72847.bindTooltip(
+                `<div>
+                     PMGD_Lipigas_Concon · Gas · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7016356e12874bf3148130b0d36144d4 = L.marker(
+                [-32.852813732876506, -71.22545413222667],
+                {
+}
+            ).addTo(feature_group_f971ed73dd40991feb03c0a2832447a0);
+        
+    
+        var custom_icon_2b54a5c3bb7b39fcf0de400b17d542d0 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M24.36%205.04c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_7016356e12874bf3148130b0d36144d4.setIcon(custom_icon_2b54a5c3bb7b39fcf0de400b17d542d0);
+        
+    
+        var popup_826cc8dff55a87d1352881ef23eecd2d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0425ed449b5982a92eb72705c789fd4a = $(`<div id="html_0425ed449b5982a92eb72705c789fd4a" style="width: 100.0%; height: 100.0%;"><b>PMGD_Biocruz_Generacion</b><br><b>Tipo:</b> Gas<br><b>Capacidad:</b> 5.30 MVA</div>`)[0];
+                popup_826cc8dff55a87d1352881ef23eecd2d.setContent(html_0425ed449b5982a92eb72705c789fd4a);
+            
+        
+
+        marker_7016356e12874bf3148130b0d36144d4.bindPopup(popup_826cc8dff55a87d1352881ef23eecd2d)
+        ;
+
+        
+    
+    
+            marker_7016356e12874bf3148130b0d36144d4.bindTooltip(
+                `<div>
+                     PMGD_Biocruz_Generacion · Gas · 5.30 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_08d59ef8f68ac765e2da1b71e70f0f78 = L.marker(
+                [-32.724221333561566, -70.72075855740059],
+                {
+}
+            ).addTo(feature_group_f971ed73dd40991feb03c0a2832447a0);
+        
+    
+        var custom_icon_5d6a39ba4599c33c47e948c791fa5e88 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M24.36%205.04c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_08d59ef8f68ac765e2da1b71e70f0f78.setIcon(custom_icon_5d6a39ba4599c33c47e948c791fa5e88);
+        
+    
+        var popup_3776df9f1d806aa09feae0bec34cd70a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7dd39b7547e5a6e4210a9d9f0f36a506 = $(`<div id="html_7dd39b7547e5a6e4210a9d9f0f36a506" style="width: 100.0%; height: 100.0%;"><b>PMGD_Generadora_La_Hormiga</b><br><b>Tipo:</b> Gas<br><b>Capacidad:</b> 0.50 MVA</div>`)[0];
+                popup_3776df9f1d806aa09feae0bec34cd70a.setContent(html_7dd39b7547e5a6e4210a9d9f0f36a506);
+            
+        
+
+        marker_08d59ef8f68ac765e2da1b71e70f0f78.bindPopup(popup_3776df9f1d806aa09feae0bec34cd70a)
+        ;
+
+        
+    
+    
+            marker_08d59ef8f68ac765e2da1b71e70f0f78.bindTooltip(
+                `<div>
+                     PMGD_Generadora_La_Hormiga · Gas · 0.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bde6f3b3a586715ffc5c30a5d5bfa365 = L.marker(
+                [-32.85488452554308, -71.22649696938208],
+                {
+}
+            ).addTo(feature_group_f971ed73dd40991feb03c0a2832447a0);
+        
+    
+        var custom_icon_fb7ecb24e08dcfedb7bb3d4527bc11d3 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M24.36%205.04c1%206-4%207-4%2012%200%203%202%204%202%206%200%203-2%205-5%205-3%200-6-2-6-6%200-7%207-10%2013-17z%27%20fill%3D%27%23FF3B30%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%23FF3B30%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_bde6f3b3a586715ffc5c30a5d5bfa365.setIcon(custom_icon_fb7ecb24e08dcfedb7bb3d4527bc11d3);
+        
+    
+        var popup_ab2ef99bee1d1443882c157b97b5da5f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_40d17e656c2ad33078cf2ab2c47f11aa = $(`<div id="html_40d17e656c2ad33078cf2ab2c47f11aa" style="width: 100.0%; height: 100.0%;"><b>PMGD_Tomaval_Generacion</b><br><b>Tipo:</b> Gas<br><b>Capacidad:</b> 2.90 MVA</div>`)[0];
+                popup_ab2ef99bee1d1443882c157b97b5da5f.setContent(html_40d17e656c2ad33078cf2ab2c47f11aa);
+            
+        
+
+        marker_bde6f3b3a586715ffc5c30a5d5bfa365.bindPopup(popup_ab2ef99bee1d1443882c157b97b5da5f)
+        ;
+
+        
+    
+    
+            marker_bde6f3b3a586715ffc5c30a5d5bfa365.bindTooltip(
+                `<div>
+                     PMGD_Tomaval_Generacion · Gas · 2.90 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_f971ed73dd40991feb03c0a2832447a0.addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            var feature_group_c514e66c21580130db69f05817b0e873 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_8b5cbb9136a7c4de873eeda029821578 = L.marker(
+                [-32.83572976032173, -70.54143859137803],
+                {
+}
+            ).addTo(feature_group_c514e66c21580130db69f05817b0e873);
+        
+    
+        var custom_icon_ab8178d20d79b2f0598f1cd20d4439ea = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M21.0%204.2%20C21.0%204.2%2C%2011.760000000000002%2018.900000000000002%2C%2011.760000000000002%2026.04%20a9.24%209.24%200%200%200%2018.48%200%20C30.24%2018.900000000000002%2C21.0%204.2%2C21.0%204.2%20Z%27%20fill%3D%27%230077FF%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_8b5cbb9136a7c4de873eeda029821578.setIcon(custom_icon_ab8178d20d79b2f0598f1cd20d4439ea);
+        
+    
+        var popup_942662f4f329ce919d9f09983d681518 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4e32c1d72e1d508fdf8b682f6eab7e2d = $(`<div id="html_4e32c1d72e1d508fdf8b682f6eab7e2d" style="width: 100.0%; height: 100.0%;"><b>PMGD_Sauce_Andes</b><br><b>Tipo:</b> Hidraulico<br><b>Capacidad:</b> 1.20 MVA</div>`)[0];
+                popup_942662f4f329ce919d9f09983d681518.setContent(html_4e32c1d72e1d508fdf8b682f6eab7e2d);
+            
+        
+
+        marker_8b5cbb9136a7c4de873eeda029821578.bindPopup(popup_942662f4f329ce919d9f09983d681518)
+        ;
+
+        
+    
+    
+            marker_8b5cbb9136a7c4de873eeda029821578.bindTooltip(
+                `<div>
+                     PMGD_Sauce_Andes · Hidraulico · 1.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d0756d9d677dce78295b2ad6f957d32e = L.marker(
+                [-32.556637948217414, -70.69019915112965],
+                {
+}
+            ).addTo(feature_group_c514e66c21580130db69f05817b0e873);
+        
+    
+        var custom_icon_63b9c4f14e8b57d281937719334b0a73 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M21.0%204.2%20C21.0%204.2%2C%2011.760000000000002%2018.900000000000002%2C%2011.760000000000002%2026.04%20a9.24%209.24%200%200%200%2018.48%200%20C30.24%2018.900000000000002%2C21.0%204.2%2C21.0%204.2%20Z%27%20fill%3D%27%230077FF%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_d0756d9d677dce78295b2ad6f957d32e.setIcon(custom_icon_63b9c4f14e8b57d281937719334b0a73);
+        
+    
+        var popup_a55f0052d05f2a275f56742771062945 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_34748deb2d8ab29bc85e0b07a5ae702a = $(`<div id="html_34748deb2d8ab29bc85e0b07a5ae702a" style="width: 100.0%; height: 100.0%;"><b>PMGD_El_Tartaro</b><br><b>Tipo:</b> Hidraulico<br><b>Capacidad:</b> 0.10 MVA</div>`)[0];
+                popup_a55f0052d05f2a275f56742771062945.setContent(html_34748deb2d8ab29bc85e0b07a5ae702a);
+            
+        
+
+        marker_d0756d9d677dce78295b2ad6f957d32e.bindPopup(popup_a55f0052d05f2a275f56742771062945)
+        ;
+
+        
+    
+    
+            marker_d0756d9d677dce78295b2ad6f957d32e.bindTooltip(
+                `<div>
+                     PMGD_El_Tartaro · Hidraulico · 0.10 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c59ff07b7b50fa4b9f1f7151cd6d498a = L.marker(
+                [-32.90295927491462, -70.26787950782597],
+                {
+}
+            ).addTo(feature_group_c514e66c21580130db69f05817b0e873);
+        
+    
+        var custom_icon_79259195d980e17e70aefa34a67ed77e = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M21.0%204.2%20C21.0%204.2%2C%2011.760000000000002%2018.900000000000002%2C%2011.760000000000002%2026.04%20a9.24%209.24%200%200%200%2018.48%200%20C30.24%2018.900000000000002%2C21.0%204.2%2C21.0%204.2%20Z%27%20fill%3D%27%230077FF%27%20fill-opacity%3D%270.25%27%20stroke%3D%27%230077FF%27%20stroke-width%3D%272%27/%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_c59ff07b7b50fa4b9f1f7151cd6d498a.setIcon(custom_icon_79259195d980e17e70aefa34a67ed77e);
+        
+    
+        var popup_9d0e3e0a24abc62dabd54fde51094572 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ccc30eb601e450e08ac29329048a542e = $(`<div id="html_ccc30eb601e450e08ac29329048a542e" style="width: 100.0%; height: 100.0%;"><b>PMGD_Juncalito</b><br><b>Tipo:</b> Hidraulico<br><b>Capacidad:</b> 1.20 MVA</div>`)[0];
+                popup_9d0e3e0a24abc62dabd54fde51094572.setContent(html_ccc30eb601e450e08ac29329048a542e);
+            
+        
+
+        marker_c59ff07b7b50fa4b9f1f7151cd6d498a.bindPopup(popup_9d0e3e0a24abc62dabd54fde51094572)
+        ;
+
+        
+    
+    
+            marker_c59ff07b7b50fa4b9f1f7151cd6d498a.bindTooltip(
+                `<div>
+                     PMGD_Juncalito · Hidraulico · 1.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c514e66c21580130db69f05817b0e873.addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            var feature_group_55d3d149da6054fa49bac5e3bdf00e9a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_c2296c412d78a106246a6673b8339389 = L.marker(
+                [-32.70996794835028, -70.92704872686362],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_8d6acb359998d9a5d411563991b4b805 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_c2296c412d78a106246a6673b8339389.setIcon(custom_icon_8d6acb359998d9a5d411563991b4b805);
+        
+    
+        var popup_07d329fb32253c36332de789eaab20b1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2e59dd3f1c542898652fad3e6a4c6698 = $(`<div id="html_2e59dd3f1c542898652fad3e6a4c6698" style="width: 100.0%; height: 100.0%;"><b>PMGD_Central_Fotovoltaica_Ñilhue</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 1.10 MVA</div>`)[0];
+                popup_07d329fb32253c36332de789eaab20b1.setContent(html_2e59dd3f1c542898652fad3e6a4c6698);
+            
+        
+
+        marker_c2296c412d78a106246a6673b8339389.bindPopup(popup_07d329fb32253c36332de789eaab20b1)
+        ;
+
+        
+    
+    
+            marker_c2296c412d78a106246a6673b8339389.bindTooltip(
+                `<div>
+                     PMGD_Central_Fotovoltaica_Ñilhue · Solar · 1.10 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2760e69e04f847b39be4aa354cd79a41 = L.marker(
+                [-32.72370238708833, -70.72101658781493],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_0f10439c4ee49e6aa1eff73dd0729905 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_2760e69e04f847b39be4aa354cd79a41.setIcon(custom_icon_0f10439c4ee49e6aa1eff73dd0729905);
+        
+    
+        var popup_c373447de346365965d6fa1dd11e0763 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9e3cad95c7995813f7dd8fdb52b4babd = $(`<div id="html_9e3cad95c7995813f7dd8fdb52b4babd" style="width: 100.0%; height: 100.0%;"><b>PMGD_Parque_Fotovoltaico_La_Hormiga</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.50 MVA</div>`)[0];
+                popup_c373447de346365965d6fa1dd11e0763.setContent(html_9e3cad95c7995813f7dd8fdb52b4babd);
+            
+        
+
+        marker_2760e69e04f847b39be4aa354cd79a41.bindPopup(popup_c373447de346365965d6fa1dd11e0763)
+        ;
+
+        
+    
+    
+            marker_2760e69e04f847b39be4aa354cd79a41.bindTooltip(
+                `<div>
+                     PMGD_Parque_Fotovoltaico_La_Hormiga · Solar · 2.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_63edd2d5609f4bcb6ef7b9a157ef0d2a = L.marker(
+                [-32.855735982667724, -71.2394948253095],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_2e208983b1d1e2691d324cd88f2dded4 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_63edd2d5609f4bcb6ef7b9a157ef0d2a.setIcon(custom_icon_2e208983b1d1e2691d324cd88f2dded4);
+        
+    
+        var popup_f8d93effdad9dd93c28931b2e867c155 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e24185d37f180741b585188997e5cd2e = $(`<div id="html_e24185d37f180741b585188997e5cd2e" style="width: 100.0%; height: 100.0%;"><b>PMGD_Parque_Solar_El_Boco</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 7.70 MVA</div>`)[0];
+                popup_f8d93effdad9dd93c28931b2e867c155.setContent(html_e24185d37f180741b585188997e5cd2e);
+            
+        
+
+        marker_63edd2d5609f4bcb6ef7b9a157ef0d2a.bindPopup(popup_f8d93effdad9dd93c28931b2e867c155)
+        ;
+
+        
+    
+    
+            marker_63edd2d5609f4bcb6ef7b9a157ef0d2a.bindTooltip(
+                `<div>
+                     PMGD_Parque_Solar_El_Boco · Solar · 7.70 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_951f67e87e86a670e915cf3bfe49244f = L.marker(
+                [-33.1531753477796, -71.3059355711163],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_92cc98f5592f0df47f1e857d56aeb6e6 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_951f67e87e86a670e915cf3bfe49244f.setIcon(custom_icon_92cc98f5592f0df47f1e857d56aeb6e6);
+        
+    
+        var popup_96f20dc6312944d49cecb745b93dcbfe = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74fcc22c6721c4bd4896d371570c9294 = $(`<div id="html_74fcc22c6721c4bd4896d371570c9294" style="width: 100.0%; height: 100.0%;"><b>PMGD_Los_Perales_I</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.20 MVA</div>`)[0];
+                popup_96f20dc6312944d49cecb745b93dcbfe.setContent(html_74fcc22c6721c4bd4896d371570c9294);
+            
+        
+
+        marker_951f67e87e86a670e915cf3bfe49244f.bindPopup(popup_96f20dc6312944d49cecb745b93dcbfe)
+        ;
+
+        
+    
+    
+            marker_951f67e87e86a670e915cf3bfe49244f.bindTooltip(
+                `<div>
+                     PMGD_Los_Perales_I · Solar · 2.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e5e92e346956ad09a9c0973d4f5fb7ff = L.marker(
+                [-32.79915643314085, -71.05816968308713],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_81ec5a2784a6c0c2ecc0a94952e1cd5f = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_e5e92e346956ad09a9c0973d4f5fb7ff.setIcon(custom_icon_81ec5a2784a6c0c2ecc0a94952e1cd5f);
+        
+    
+        var popup_a6b6b40c467ee56d4aa719736e20f459 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7508577fa14503355c29fcab2f4eda63 = $(`<div id="html_7508577fa14503355c29fcab2f4eda63" style="width: 100.0%; height: 100.0%;"><b>PMGD_Parque_Fotovoltaico_Ocoa</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_a6b6b40c467ee56d4aa719736e20f459.setContent(html_7508577fa14503355c29fcab2f4eda63);
+            
+        
+
+        marker_e5e92e346956ad09a9c0973d4f5fb7ff.bindPopup(popup_a6b6b40c467ee56d4aa719736e20f459)
+        ;
+
+        
+    
+    
+            marker_e5e92e346956ad09a9c0973d4f5fb7ff.bindTooltip(
+                `<div>
+                     PMGD_Parque_Fotovoltaico_Ocoa · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5e99d89ca435a73acfe4e7adc72f90ed = L.marker(
+                [-32.89456789203439, -70.67668545978385],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_bfdc2fb64b364559255ecc3cd0c34428 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_5e99d89ca435a73acfe4e7adc72f90ed.setIcon(custom_icon_bfdc2fb64b364559255ecc3cd0c34428);
+        
+    
+        var popup_394a40de814e352d778d4549cde99bc2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_26fea189815e8c0db410d25711ace520 = $(`<div id="html_26fea189815e8c0db410d25711ace520" style="width: 100.0%; height: 100.0%;"><b>PMGD_Santuario_Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_394a40de814e352d778d4549cde99bc2.setContent(html_26fea189815e8c0db410d25711ace520);
+            
+        
+
+        marker_5e99d89ca435a73acfe4e7adc72f90ed.bindPopup(popup_394a40de814e352d778d4549cde99bc2)
+        ;
+
+        
+    
+    
+            marker_5e99d89ca435a73acfe4e7adc72f90ed.bindTooltip(
+                `<div>
+                     PMGD_Santuario_Solar · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6cc9999556478ad38887370b53eceece = L.marker(
+                [-32.78366273871972, -70.97209119027406],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_36687516067d7351500b992987f071fe = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_6cc9999556478ad38887370b53eceece.setIcon(custom_icon_36687516067d7351500b992987f071fe);
+        
+    
+        var popup_a6d6ec2eefa7c70f05c3db6f8d87c06c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea58c6ca81386bce7465f2e37e70f507 = $(`<div id="html_ea58c6ca81386bce7465f2e37e70f507" style="width: 100.0%; height: 100.0%;"><b>PMGD_Tucuquere</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_a6d6ec2eefa7c70f05c3db6f8d87c06c.setContent(html_ea58c6ca81386bce7465f2e37e70f507);
+            
+        
+
+        marker_6cc9999556478ad38887370b53eceece.bindPopup(popup_a6d6ec2eefa7c70f05c3db6f8d87c06c)
+        ;
+
+        
+    
+    
+            marker_6cc9999556478ad38887370b53eceece.bindTooltip(
+                `<div>
+                     PMGD_Tucuquere · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ffee3c2165362a16d3db1c95c14aaac8 = L.marker(
+                [-32.72790011857392, -70.73992139376269],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_cf9e5ffe6d626ecc40312c8c4642fff5 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_ffee3c2165362a16d3db1c95c14aaac8.setIcon(custom_icon_cf9e5ffe6d626ecc40312c8c4642fff5);
+        
+    
+        var popup_1b5de9233b7e3b8a9b318a68e3f5fba8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f8705a3b7dfe7926b10a328ce4e6269 = $(`<div id="html_6f8705a3b7dfe7926b10a328ce4e6269" style="width: 100.0%; height: 100.0%;"><b>PMGD_Encon_Solar_I</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_1b5de9233b7e3b8a9b318a68e3f5fba8.setContent(html_6f8705a3b7dfe7926b10a328ce4e6269);
+            
+        
+
+        marker_ffee3c2165362a16d3db1c95c14aaac8.bindPopup(popup_1b5de9233b7e3b8a9b318a68e3f5fba8)
+        ;
+
+        
+    
+    
+            marker_ffee3c2165362a16d3db1c95c14aaac8.bindTooltip(
+                `<div>
+                     PMGD_Encon_Solar_I · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f8faeaea2ecd9727a9e634ed4f52ea4c = L.marker(
+                [-32.88310910315567, -70.61219363647261],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_58a57e2e0dd7ff7726f5a2b857d2d906 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_f8faeaea2ecd9727a9e634ed4f52ea4c.setIcon(custom_icon_58a57e2e0dd7ff7726f5a2b857d2d906);
+        
+    
+        var popup_291b5be782e3dc4dfb2fca8876d64526 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_094c9d0d6497d0bd273836c0e86e87eb = $(`<div id="html_094c9d0d6497d0bd273836c0e86e87eb" style="width: 100.0%; height: 100.0%;"><b>PMGD_Calle_Larga_1</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_291b5be782e3dc4dfb2fca8876d64526.setContent(html_094c9d0d6497d0bd273836c0e86e87eb);
+            
+        
+
+        marker_f8faeaea2ecd9727a9e634ed4f52ea4c.bindPopup(popup_291b5be782e3dc4dfb2fca8876d64526)
+        ;
+
+        
+    
+    
+            marker_f8faeaea2ecd9727a9e634ed4f52ea4c.bindTooltip(
+                `<div>
+                     PMGD_Calle_Larga_1 · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8ef40e362706ee3405e98b3526166050 = L.marker(
+                [-32.80346050443773, -70.91207818921237],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_5eafa41212b53280dd44ea2e9dbc1913 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_8ef40e362706ee3405e98b3526166050.setIcon(custom_icon_5eafa41212b53280dd44ea2e9dbc1913);
+        
+    
+        var popup_2851bb487c6d5557a6112b61903c6b12 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7b3e7bbca15211b0774fb232db505f89 = $(`<div id="html_7b3e7bbca15211b0774fb232db505f89" style="width: 100.0%; height: 100.0%;"><b>PMGD_Pedreros_Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_2851bb487c6d5557a6112b61903c6b12.setContent(html_7b3e7bbca15211b0774fb232db505f89);
+            
+        
+
+        marker_8ef40e362706ee3405e98b3526166050.bindPopup(popup_2851bb487c6d5557a6112b61903c6b12)
+        ;
+
+        
+    
+    
+            marker_8ef40e362706ee3405e98b3526166050.bindTooltip(
+                `<div>
+                     PMGD_Pedreros_Solar · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8b856732bb36a1b4a92b5dc5df3e1c9b = L.marker(
+                [-32.853230256224734, -70.71165626944787],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_5916224326a1dd2a1f9feb405af2bec8 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_8b856732bb36a1b4a92b5dc5df3e1c9b.setIcon(custom_icon_5916224326a1dd2a1f9feb405af2bec8);
+        
+    
+        var popup_df6db8c0b240d7cbfec6a63c386a6b8b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8753ae8e41fbddffe63175d57718e4b5 = $(`<div id="html_8753ae8e41fbddffe63175d57718e4b5" style="width: 100.0%; height: 100.0%;"><b>PMGD_Casuto_Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_df6db8c0b240d7cbfec6a63c386a6b8b.setContent(html_8753ae8e41fbddffe63175d57718e4b5);
+            
+        
+
+        marker_8b856732bb36a1b4a92b5dc5df3e1c9b.bindPopup(popup_df6db8c0b240d7cbfec6a63c386a6b8b)
+        ;
+
+        
+    
+    
+            marker_8b856732bb36a1b4a92b5dc5df3e1c9b.bindTooltip(
+                `<div>
+                     PMGD_Casuto_Solar · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b6ab1f2f2e1c0df39cb048cf6ad34fba = L.marker(
+                [-32.77789799997732, -70.81560490113989],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_f9d7f751a7319b86fcd3836227b2ff95 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_b6ab1f2f2e1c0df39cb048cf6ad34fba.setIcon(custom_icon_f9d7f751a7319b86fcd3836227b2ff95);
+        
+    
+        var popup_d6eef2e31a7742562fb3e419188e2ec0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_78f5991af1dd1cc9668a777d4730a825 = $(`<div id="html_78f5991af1dd1cc9668a777d4730a825" style="width: 100.0%; height: 100.0%;"><b>PMGD_Parque_Fotovoltaico_Panquehue</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_d6eef2e31a7742562fb3e419188e2ec0.setContent(html_78f5991af1dd1cc9668a777d4730a825);
+            
+        
+
+        marker_b6ab1f2f2e1c0df39cb048cf6ad34fba.bindPopup(popup_d6eef2e31a7742562fb3e419188e2ec0)
+        ;
+
+        
+    
+    
+            marker_b6ab1f2f2e1c0df39cb048cf6ad34fba.bindTooltip(
+                `<div>
+                     PMGD_Parque_Fotovoltaico_Panquehue · Solar · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_21287a7fbc190798cdd8b072f00fb2df = L.marker(
+                [-32.79470414072311, -70.8724272159554],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_11b87d89c1dbd52e55cc748f98c70edc = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_21287a7fbc190798cdd8b072f00fb2df.setIcon(custom_icon_11b87d89c1dbd52e55cc748f98c70edc);
+        
+    
+        var popup_e1fb4204bc41c6b276d40b69169c5a81 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fc853cb1995587239e7895ded9045713 = $(`<div id="html_fc853cb1995587239e7895ded9045713" style="width: 100.0%; height: 100.0%;"><b>PMGD_Cruz_Solar_I</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_e1fb4204bc41c6b276d40b69169c5a81.setContent(html_fc853cb1995587239e7895ded9045713);
+            
+        
+
+        marker_21287a7fbc190798cdd8b072f00fb2df.bindPopup(popup_e1fb4204bc41c6b276d40b69169c5a81)
+        ;
+
+        
+    
+    
+            marker_21287a7fbc190798cdd8b072f00fb2df.bindTooltip(
+                `<div>
+                     PMGD_Cruz_Solar_I · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4577232cf50eab0d935b29129b02dfa6 = L.marker(
+                [-32.68621880149709, -70.62382358335844],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_667851e9c415fd267af546930cb06c94 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_4577232cf50eab0d935b29129b02dfa6.setIcon(custom_icon_667851e9c415fd267af546930cb06c94);
+        
+    
+        var popup_007a0d5639d6229985fbc99cf72f56b8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c5b0dfd9cc53ef9775236d72252aa6d7 = $(`<div id="html_c5b0dfd9cc53ef9775236d72252aa6d7" style="width: 100.0%; height: 100.0%;"><b>PMGD_Jahuel</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.50 MVA</div>`)[0];
+                popup_007a0d5639d6229985fbc99cf72f56b8.setContent(html_c5b0dfd9cc53ef9775236d72252aa6d7);
+            
+        
+
+        marker_4577232cf50eab0d935b29129b02dfa6.bindPopup(popup_007a0d5639d6229985fbc99cf72f56b8)
+        ;
+
+        
+    
+    
+            marker_4577232cf50eab0d935b29129b02dfa6.bindTooltip(
+                `<div>
+                     PMGD_Jahuel · Solar · 3.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1b845994a397073cf642060708100739 = L.marker(
+                [-32.9542558172657, -70.68652063888571],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6a548d189448e96f41d0ebc3ecd6ed2e = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_1b845994a397073cf642060708100739.setIcon(custom_icon_6a548d189448e96f41d0ebc3ecd6ed2e);
+        
+    
+        var popup_a07b7efd0d7fa81e52aee52449e240aa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a59e40eab28368e768a50bb56087fb2a = $(`<div id="html_a59e40eab28368e768a50bb56087fb2a" style="width: 100.0%; height: 100.0%;"><b>PMGD_Los_Libertadores</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_a07b7efd0d7fa81e52aee52449e240aa.setContent(html_a59e40eab28368e768a50bb56087fb2a);
+            
+        
+
+        marker_1b845994a397073cf642060708100739.bindPopup(popup_a07b7efd0d7fa81e52aee52449e240aa)
+        ;
+
+        
+    
+    
+            marker_1b845994a397073cf642060708100739.bindTooltip(
+                `<div>
+                     PMGD_Los_Libertadores · Solar · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_da55ea8fef1f68c077fc4a0d7e02cac3 = L.marker(
+                [-32.73960450972409, -70.96231073127784],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_57a526b5f3396c5b1c28ae6706d77139 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_da55ea8fef1f68c077fc4a0d7e02cac3.setIcon(custom_icon_57a526b5f3396c5b1c28ae6706d77139);
+        
+    
+        var popup_f6d757222f623b2cbdb11f8b8fa4cef5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_661d39078575b73b3cf712529943fb2f = $(`<div id="html_661d39078575b73b3cf712529943fb2f" style="width: 100.0%; height: 100.0%;"><b>PMGD_Parque _Solar_CATEMU</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 0.10 MVA</div>`)[0];
+                popup_f6d757222f623b2cbdb11f8b8fa4cef5.setContent(html_661d39078575b73b3cf712529943fb2f);
+            
+        
+
+        marker_da55ea8fef1f68c077fc4a0d7e02cac3.bindPopup(popup_f6d757222f623b2cbdb11f8b8fa4cef5)
+        ;
+
+        
+    
+    
+            marker_da55ea8fef1f68c077fc4a0d7e02cac3.bindTooltip(
+                `<div>
+                     PMGD_Parque _Solar_CATEMU · Solar · 0.10 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_23648f42a058761c4a79435c39d2d611 = L.marker(
+                [-32.78244840663972, -70.7107768013714],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_68f2778b61506857b48eb322e43f00d8 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_23648f42a058761c4a79435c39d2d611.setIcon(custom_icon_68f2778b61506857b48eb322e43f00d8);
+        
+    
+        var popup_68d1b6e1ed4f379b604615c846f5835b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_75acf630768f38dd049e573f74b9e161 = $(`<div id="html_75acf630768f38dd049e573f74b9e161" style="width: 100.0%; height: 100.0%;"><b>PMGD_KONDA</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_68d1b6e1ed4f379b604615c846f5835b.setContent(html_75acf630768f38dd049e573f74b9e161);
+            
+        
+
+        marker_23648f42a058761c4a79435c39d2d611.bindPopup(popup_68d1b6e1ed4f379b604615c846f5835b)
+        ;
+
+        
+    
+    
+            marker_23648f42a058761c4a79435c39d2d611.bindTooltip(
+                `<div>
+                     PMGD_KONDA · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d0def02018bd42cc5dca791d05d8b082 = L.marker(
+                [-32.77145723541892, -70.96261855054445],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6249dec2571fd620104885f81f8f36ce = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_d0def02018bd42cc5dca791d05d8b082.setIcon(custom_icon_6249dec2571fd620104885f81f8f36ce);
+        
+    
+        var popup_1f810cac80a8f586b876c6ec957d26e0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_715dc601aece0fa6ecde96ecce76c5ec = $(`<div id="html_715dc601aece0fa6ecde96ecce76c5ec" style="width: 100.0%; height: 100.0%;"><b>PMGD_GR_Rodeo</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_1f810cac80a8f586b876c6ec957d26e0.setContent(html_715dc601aece0fa6ecde96ecce76c5ec);
+            
+        
+
+        marker_d0def02018bd42cc5dca791d05d8b082.bindPopup(popup_1f810cac80a8f586b876c6ec957d26e0)
+        ;
+
+        
+    
+    
+            marker_d0def02018bd42cc5dca791d05d8b082.bindTooltip(
+                `<div>
+                     PMGD_GR_Rodeo · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a948534cd5c35602b72d4052a19dbbac = L.marker(
+                [-32.72827118114723, -70.58937484362522],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_17002a4eb55c9bb371c4f5d1342fe07a = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_a948534cd5c35602b72d4052a19dbbac.setIcon(custom_icon_17002a4eb55c9bb371c4f5d1342fe07a);
+        
+    
+        var popup_6cd9e0af592d148b66ce5677c748cd71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_be5519d5be3b56f651a283090a4edde8 = $(`<div id="html_be5519d5be3b56f651a283090a4edde8" style="width: 100.0%; height: 100.0%;"><b>PMGD_Catan_Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_6cd9e0af592d148b66ce5677c748cd71.setContent(html_be5519d5be3b56f651a283090a4edde8);
+            
+        
+
+        marker_a948534cd5c35602b72d4052a19dbbac.bindPopup(popup_6cd9e0af592d148b66ce5677c748cd71)
+        ;
+
+        
+    
+    
+            marker_a948534cd5c35602b72d4052a19dbbac.bindTooltip(
+                `<div>
+                     PMGD_Catan_Solar · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_60b95e39763df5007745b6a15683463b = L.marker(
+                [-32.70528578416675, -70.61953345833044],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_41716f8438ee79ccd4438e4b7939f295 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_60b95e39763df5007745b6a15683463b.setIcon(custom_icon_41716f8438ee79ccd4438e4b7939f295);
+        
+    
+        var popup_a7f8d002e6a40417de5fb2e49adf9da5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f396cf7da909d9d3fda011debcd2982 = $(`<div id="html_6f396cf7da909d9d3fda011debcd2982" style="width: 100.0%; height: 100.0%;"><b>PMGD Filomena Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_a7f8d002e6a40417de5fb2e49adf9da5.setContent(html_6f396cf7da909d9d3fda011debcd2982);
+            
+        
+
+        marker_60b95e39763df5007745b6a15683463b.bindPopup(popup_a7f8d002e6a40417de5fb2e49adf9da5)
+        ;
+
+        
+    
+    
+            marker_60b95e39763df5007745b6a15683463b.bindTooltip(
+                `<div>
+                     PMGD Filomena Solar · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_336def7c8eb565095737365bc96f7cc7 = L.marker(
+                [-32.799073348386095, -71.05807860829196],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_73d50b5a9124fff3c15c4010b37e9fb9 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_336def7c8eb565095737365bc96f7cc7.setIcon(custom_icon_73d50b5a9124fff3c15c4010b37e9fb9);
+        
+    
+        var popup_f5a51dff38e96818e71337f3eae86d97 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7f5ccc97e8ca6786653f6ed9e623bc0e = $(`<div id="html_7f5ccc97e8ca6786653f6ed9e623bc0e" style="width: 100.0%; height: 100.0%;"><b>PMGD Los Tilos</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.60 MVA</div>`)[0];
+                popup_f5a51dff38e96818e71337f3eae86d97.setContent(html_7f5ccc97e8ca6786653f6ed9e623bc0e);
+            
+        
+
+        marker_336def7c8eb565095737365bc96f7cc7.bindPopup(popup_f5a51dff38e96818e71337f3eae86d97)
+        ;
+
+        
+    
+    
+            marker_336def7c8eb565095737365bc96f7cc7.bindTooltip(
+                `<div>
+                     PMGD Los Tilos · Solar · 3.60 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5d7f14c50946aacab4bf82c0ac06f535 = L.marker(
+                [-32.84915162894244, -70.95798698577428],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_2a09f0fa26940077d6eb8ee608bab9ef = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_5d7f14c50946aacab4bf82c0ac06f535.setIcon(custom_icon_2a09f0fa26940077d6eb8ee608bab9ef);
+        
+    
+        var popup_2a7f197ba6fea095671d0de13a1784d9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d598f05e37e962bde092562b1349847f = $(`<div id="html_d598f05e37e962bde092562b1349847f" style="width: 100.0%; height: 100.0%;"><b>PMGD_LLayllay_2</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_2a7f197ba6fea095671d0de13a1784d9.setContent(html_d598f05e37e962bde092562b1349847f);
+            
+        
+
+        marker_5d7f14c50946aacab4bf82c0ac06f535.bindPopup(popup_2a7f197ba6fea095671d0de13a1784d9)
+        ;
+
+        
+    
+    
+            marker_5d7f14c50946aacab4bf82c0ac06f535.bindTooltip(
+                `<div>
+                     PMGD_LLayllay_2 · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fb95f92dcb77d3adaf2df3ea46bcb771 = L.marker(
+                [-32.654887830849155, -70.69273625426035],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_afebf3aa0e07ded621edb9abf486a18a = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_fb95f92dcb77d3adaf2df3ea46bcb771.setIcon(custom_icon_afebf3aa0e07ded621edb9abf486a18a);
+        
+    
+        var popup_7189009560110edfd140d411149e483a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0df7882be3fee99c9a81102184905b06 = $(`<div id="html_0df7882be3fee99c9a81102184905b06" style="width: 100.0%; height: 100.0%;"><b>PMGD_SLK_808</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 1.20 MVA</div>`)[0];
+                popup_7189009560110edfd140d411149e483a.setContent(html_0df7882be3fee99c9a81102184905b06);
+            
+        
+
+        marker_fb95f92dcb77d3adaf2df3ea46bcb771.bindPopup(popup_7189009560110edfd140d411149e483a)
+        ;
+
+        
+    
+    
+            marker_fb95f92dcb77d3adaf2df3ea46bcb771.bindTooltip(
+                `<div>
+                     PMGD_SLK_808 · Solar · 1.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6c7413a417b65d2cb11c1e872157a511 = L.marker(
+                [-32.84223082441815, -70.54136664720995],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_ec79528f785cca3361fb93129c3094e4 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_6c7413a417b65d2cb11c1e872157a511.setIcon(custom_icon_ec79528f785cca3361fb93129c3094e4);
+        
+    
+        var popup_08b0ae8c6b1f7a1af5d5936fa2b5a084 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_463273eb0ca01fc7e9804448c8cccf14 = $(`<div id="html_463273eb0ca01fc7e9804448c8cccf14" style="width: 100.0%; height: 100.0%;"><b>PMGD El Sauce</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_08b0ae8c6b1f7a1af5d5936fa2b5a084.setContent(html_463273eb0ca01fc7e9804448c8cccf14);
+            
+        
+
+        marker_6c7413a417b65d2cb11c1e872157a511.bindPopup(popup_08b0ae8c6b1f7a1af5d5936fa2b5a084)
+        ;
+
+        
+    
+    
+            marker_6c7413a417b65d2cb11c1e872157a511.bindTooltip(
+                `<div>
+                     PMGD El Sauce · Solar · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f8987332fe4a6bbb79e60ea10c1207db = L.marker(
+                [-33.03765238582109, -71.30228093719217],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_3e917ea0e21597895b38a8989fd49279 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_f8987332fe4a6bbb79e60ea10c1207db.setIcon(custom_icon_3e917ea0e21597895b38a8989fd49279);
+        
+    
+        var popup_1fab5da0a59aaf43f1154028519e53ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b06c810af6f762427212cfb67673a71 = $(`<div id="html_8b06c810af6f762427212cfb67673a71" style="width: 100.0%; height: 100.0%;"><b>PMGD Villa Alemana</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.20 MVA</div>`)[0];
+                popup_1fab5da0a59aaf43f1154028519e53ca.setContent(html_8b06c810af6f762427212cfb67673a71);
+            
+        
+
+        marker_f8987332fe4a6bbb79e60ea10c1207db.bindPopup(popup_1fab5da0a59aaf43f1154028519e53ca)
+        ;
+
+        
+    
+    
+            marker_f8987332fe4a6bbb79e60ea10c1207db.bindTooltip(
+                `<div>
+                     PMGD Villa Alemana · Solar · 3.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fa6b63ecd324faca997bd761b2eed8c4 = L.marker(
+                [-32.88836882303663, -70.53080680541319],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_0bdd7a48f5d266550fb1d0dabcaa9955 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_fa6b63ecd324faca997bd761b2eed8c4.setIcon(custom_icon_0bdd7a48f5d266550fb1d0dabcaa9955);
+        
+    
+        var popup_7672699efffcba6cdda36c7426f13433 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1f9e68874f83ac4a85f2610c58b8a1e4 = $(`<div id="html_1f9e68874f83ac4a85f2610c58b8a1e4" style="width: 100.0%; height: 100.0%;"><b>PMGD Nueva Rexner</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_7672699efffcba6cdda36c7426f13433.setContent(html_1f9e68874f83ac4a85f2610c58b8a1e4);
+            
+        
+
+        marker_fa6b63ecd324faca997bd761b2eed8c4.bindPopup(popup_7672699efffcba6cdda36c7426f13433)
+        ;
+
+        
+    
+    
+            marker_fa6b63ecd324faca997bd761b2eed8c4.bindTooltip(
+                `<div>
+                     PMGD Nueva Rexner · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ba33155dc0bb2fe0c3a5c262a37c593e = L.marker(
+                [-32.88421974666981, -70.5283409300962],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_fc84521b7403c5b25cd43913752fb304 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_ba33155dc0bb2fe0c3a5c262a37c593e.setIcon(custom_icon_fc84521b7403c5b25cd43913752fb304);
+        
+    
+        var popup_ef3f29aa3e696d0cedc84308903ee603 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f8638453de0e3daf4100f7fe38648221 = $(`<div id="html_f8638453de0e3daf4100f7fe38648221" style="width: 100.0%; height: 100.0%;"><b>PMGD Las Tortolas del Verano</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_ef3f29aa3e696d0cedc84308903ee603.setContent(html_f8638453de0e3daf4100f7fe38648221);
+            
+        
+
+        marker_ba33155dc0bb2fe0c3a5c262a37c593e.bindPopup(popup_ef3f29aa3e696d0cedc84308903ee603)
+        ;
+
+        
+    
+    
+            marker_ba33155dc0bb2fe0c3a5c262a37c593e.bindTooltip(
+                `<div>
+                     PMGD Las Tortolas del Verano · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1a3aa1cae799c56faf0569df0cdcf749 = L.marker(
+                [-32.86399784697865, -70.99089512446123],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_3b149a7740db95d54b6c5db0405c72e5 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_1a3aa1cae799c56faf0569df0cdcf749.setIcon(custom_icon_3b149a7740db95d54b6c5db0405c72e5);
+        
+    
+        var popup_0bbbd3d647436641f7b7faa690d150a7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f2ecaccde372b0b7f877ea6b30b1a81e = $(`<div id="html_f2ecaccde372b0b7f877ea6b30b1a81e" style="width: 100.0%; height: 100.0%;"><b>PMGD Manao</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_0bbbd3d647436641f7b7faa690d150a7.setContent(html_f2ecaccde372b0b7f877ea6b30b1a81e);
+            
+        
+
+        marker_1a3aa1cae799c56faf0569df0cdcf749.bindPopup(popup_0bbbd3d647436641f7b7faa690d150a7)
+        ;
+
+        
+    
+    
+            marker_1a3aa1cae799c56faf0569df0cdcf749.bindTooltip(
+                `<div>
+                     PMGD Manao · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b60deb6948ab9eb5253b3747910bca41 = L.marker(
+                [-32.836841359950284, -70.99888144968924],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_03158d8b785c9f74726df2d24a9c261f = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_b60deb6948ab9eb5253b3747910bca41.setIcon(custom_icon_03158d8b785c9f74726df2d24a9c261f);
+        
+    
+        var popup_338d5993e3126bb4e2049e148b2c6c22 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b82398ba162704d304cd5afae9f12474 = $(`<div id="html_b82398ba162704d304cd5afae9f12474" style="width: 100.0%; height: 100.0%;"><b>PMGD Parque Valparaiso</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_338d5993e3126bb4e2049e148b2c6c22.setContent(html_b82398ba162704d304cd5afae9f12474);
+            
+        
+
+        marker_b60deb6948ab9eb5253b3747910bca41.bindPopup(popup_338d5993e3126bb4e2049e148b2c6c22)
+        ;
+
+        
+    
+    
+            marker_b60deb6948ab9eb5253b3747910bca41.bindTooltip(
+                `<div>
+                     PMGD Parque Valparaiso · Solar · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8749a1400e998ca6da0c1563dec9bbd8 = L.marker(
+                [-32.84614857260294, -70.9719472946087],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_32e61bf41266cac86a3e3d5f4f72de00 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_8749a1400e998ca6da0c1563dec9bbd8.setIcon(custom_icon_32e61bf41266cac86a3e3d5f4f72de00);
+        
+    
+        var popup_7fcaed55a4b2a6be26027fe7b252ea03 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c498235fd3f4950ca789239dcb154015 = $(`<div id="html_c498235fd3f4950ca789239dcb154015" style="width: 100.0%; height: 100.0%;"><b>PMGD Helios</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_7fcaed55a4b2a6be26027fe7b252ea03.setContent(html_c498235fd3f4950ca789239dcb154015);
+            
+        
+
+        marker_8749a1400e998ca6da0c1563dec9bbd8.bindPopup(popup_7fcaed55a4b2a6be26027fe7b252ea03)
+        ;
+
+        
+    
+    
+            marker_8749a1400e998ca6da0c1563dec9bbd8.bindTooltip(
+                `<div>
+                     PMGD Helios · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_754f769e1f04ca0d43c52cb7b09ea0f7 = L.marker(
+                [-32.91354684107612, -71.3952785211207],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_3b511d1d403720eb9b8d75ae7766cf30 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_754f769e1f04ca0d43c52cb7b09ea0f7.setIcon(custom_icon_3b511d1d403720eb9b8d75ae7766cf30);
+        
+    
+        var popup_ef27facb281737336599c1fa2582c011 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_606473474600207a22a69241e46f357e = $(`<div id="html_606473474600207a22a69241e46f357e" style="width: 100.0%; height: 100.0%;"><b>PMGD Lliu Lliu</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.50 MVA</div>`)[0];
+                popup_ef27facb281737336599c1fa2582c011.setContent(html_606473474600207a22a69241e46f357e);
+            
+        
+
+        marker_754f769e1f04ca0d43c52cb7b09ea0f7.bindPopup(popup_ef27facb281737336599c1fa2582c011)
+        ;
+
+        
+    
+    
+            marker_754f769e1f04ca0d43c52cb7b09ea0f7.bindTooltip(
+                `<div>
+                     PMGD Lliu Lliu · Solar · 2.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e8c20605a83bd35d4d168b53b720c99d = L.marker(
+                [-32.95822990231637, -71.22940162264246],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_68057937ad4ca836761acf69c50a6211 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_e8c20605a83bd35d4d168b53b720c99d.setIcon(custom_icon_68057937ad4ca836761acf69c50a6211);
+        
+    
+        var popup_35e016fac4db1dcaf60b059b880a1829 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d1f022bd5e2b4a957a4239fc7b416d29 = $(`<div id="html_d1f022bd5e2b4a957a4239fc7b416d29" style="width: 100.0%; height: 100.0%;"><b>PMGD Palto</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_35e016fac4db1dcaf60b059b880a1829.setContent(html_d1f022bd5e2b4a957a4239fc7b416d29);
+            
+        
+
+        marker_e8c20605a83bd35d4d168b53b720c99d.bindPopup(popup_35e016fac4db1dcaf60b059b880a1829)
+        ;
+
+        
+    
+    
+            marker_e8c20605a83bd35d4d168b53b720c99d.bindTooltip(
+                `<div>
+                     PMGD Palto · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_402576128c4e7f30a9d71df89f574d38 = L.marker(
+                [-32.74156984993801, -70.77959509115989],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6973b7df8f2efb6c929c6fc4f253976a = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_402576128c4e7f30a9d71df89f574d38.setIcon(custom_icon_6973b7df8f2efb6c929c6fc4f253976a);
+        
+    
+        var popup_60b3f588ea106bb0d56109fbda375ea1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e49f86d1d9f79caaf4aedf0c87cc047f = $(`<div id="html_e49f86d1d9f79caaf4aedf0c87cc047f" style="width: 100.0%; height: 100.0%;"><b>PMGD Escorial</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_60b3f588ea106bb0d56109fbda375ea1.setContent(html_e49f86d1d9f79caaf4aedf0c87cc047f);
+            
+        
+
+        marker_402576128c4e7f30a9d71df89f574d38.bindPopup(popup_60b3f588ea106bb0d56109fbda375ea1)
+        ;
+
+        
+    
+    
+            marker_402576128c4e7f30a9d71df89f574d38.bindTooltip(
+                `<div>
+                     PMGD Escorial · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4c04e42c0211d0133bc0cf9affdd1fb7 = L.marker(
+                [-32.765845590431574, -70.97946202776572],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_5e955b85c6674038589874ee02cec74d = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_4c04e42c0211d0133bc0cf9affdd1fb7.setIcon(custom_icon_5e955b85c6674038589874ee02cec74d);
+        
+    
+        var popup_49cbd351eb87dab247eb8bbd4c31c57c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_817bbeb02881715f3922bfa2e60472da = $(`<div id="html_817bbeb02881715f3922bfa2e60472da" style="width: 100.0%; height: 100.0%;"><b>PMGD Parque El Huaso</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.70 MVA</div>`)[0];
+                popup_49cbd351eb87dab247eb8bbd4c31c57c.setContent(html_817bbeb02881715f3922bfa2e60472da);
+            
+        
+
+        marker_4c04e42c0211d0133bc0cf9affdd1fb7.bindPopup(popup_49cbd351eb87dab247eb8bbd4c31c57c)
+        ;
+
+        
+    
+    
+            marker_4c04e42c0211d0133bc0cf9affdd1fb7.bindTooltip(
+                `<div>
+                     PMGD Parque El Huaso · Solar · 2.70 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cb2783588063e7f4ba855a47c77fec09 = L.marker(
+                [-32.66159692726335, -70.69066786293604],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_c5faf0bdf75d6736351017952d708204 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_cb2783588063e7f4ba855a47c77fec09.setIcon(custom_icon_c5faf0bdf75d6736351017952d708204);
+        
+    
+        var popup_94c79f06aa90b464cd98f3ab72bec209 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9230249973faa8c63b51a920f1897e26 = $(`<div id="html_9230249973faa8c63b51a920f1897e26" style="width: 100.0%; height: 100.0%;"><b>PMGD SLK CB9</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.70 MVA</div>`)[0];
+                popup_94c79f06aa90b464cd98f3ab72bec209.setContent(html_9230249973faa8c63b51a920f1897e26);
+            
+        
+
+        marker_cb2783588063e7f4ba855a47c77fec09.bindPopup(popup_94c79f06aa90b464cd98f3ab72bec209)
+        ;
+
+        
+    
+    
+            marker_cb2783588063e7f4ba855a47c77fec09.bindTooltip(
+                `<div>
+                     PMGD SLK CB9 · Solar · 2.70 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0cc1cc1c5886630f39322da40f89d44a = L.marker(
+                [-32.7623914580133, -71.18195763916832],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6eda04247318194a09ec144d64ec9b6f = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_0cc1cc1c5886630f39322da40f89d44a.setIcon(custom_icon_6eda04247318194a09ec144d64ec9b6f);
+        
+    
+        var popup_b71022424d398ba2c43745ebb871c21a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5de30140f9d03f328633feab8c17d4a6 = $(`<div id="html_5de30140f9d03f328633feab8c17d4a6" style="width: 100.0%; height: 100.0%;"><b>PMGD Los Canones</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_b71022424d398ba2c43745ebb871c21a.setContent(html_5de30140f9d03f328633feab8c17d4a6);
+            
+        
+
+        marker_0cc1cc1c5886630f39322da40f89d44a.bindPopup(popup_b71022424d398ba2c43745ebb871c21a)
+        ;
+
+        
+    
+    
+            marker_0cc1cc1c5886630f39322da40f89d44a.bindTooltip(
+                `<div>
+                     PMGD Los Canones · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6be63b2dbba1846c9fb3c59f84c7842b = L.marker(
+                [-33.01943943335208, -71.26955759481385],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6181d7eb46c20c7d557759c266d903a4 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_6be63b2dbba1846c9fb3c59f84c7842b.setIcon(custom_icon_6181d7eb46c20c7d557759c266d903a4);
+        
+    
+        var popup_9f443fe73df4b93a8e6ae30f22fe6dce = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8a1286ec1165b663fc8f161c0cc399ce = $(`<div id="html_8a1286ec1165b663fc8f161c0cc399ce" style="width: 100.0%; height: 100.0%;"><b>PMGD San Alfonso</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 7.50 MVA</div>`)[0];
+                popup_9f443fe73df4b93a8e6ae30f22fe6dce.setContent(html_8a1286ec1165b663fc8f161c0cc399ce);
+            
+        
+
+        marker_6be63b2dbba1846c9fb3c59f84c7842b.bindPopup(popup_9f443fe73df4b93a8e6ae30f22fe6dce)
+        ;
+
+        
+    
+    
+            marker_6be63b2dbba1846c9fb3c59f84c7842b.bindTooltip(
+                `<div>
+                     PMGD San Alfonso · Solar · 7.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_678dc8b0fd6bb5460b124c5f1d6792c2 = L.marker(
+                [-33.09254525142666, -71.36427582564261],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_05dfbcb0c02cc177d1cc0dbba11cc4f4 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_678dc8b0fd6bb5460b124c5f1d6792c2.setIcon(custom_icon_05dfbcb0c02cc177d1cc0dbba11cc4f4);
+        
+    
+        var popup_49f96c3ae47c3cfb6a8469496c02703a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_69d3338266e4f8950c5c42391df292a8 = $(`<div id="html_69d3338266e4f8950c5c42391df292a8" style="width: 100.0%; height: 100.0%;"><b>PMGD Villa Moscoso</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.20 MVA</div>`)[0];
+                popup_49f96c3ae47c3cfb6a8469496c02703a.setContent(html_69d3338266e4f8950c5c42391df292a8);
+            
+        
+
+        marker_678dc8b0fd6bb5460b124c5f1d6792c2.bindPopup(popup_49f96c3ae47c3cfb6a8469496c02703a)
+        ;
+
+        
+    
+    
+            marker_678dc8b0fd6bb5460b124c5f1d6792c2.bindTooltip(
+                `<div>
+                     PMGD Villa Moscoso · Solar · 3.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7eaea41e11aa6a1a0cd9917d1c928248 = L.marker(
+                [-32.82880601242091, -70.53904011399999],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_881a88ee53a041751d89d49144005b99 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_7eaea41e11aa6a1a0cd9917d1c928248.setIcon(custom_icon_881a88ee53a041751d89d49144005b99);
+        
+    
+        var popup_a226fa24b94446dc63f6408ab157222b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9baf2ef6d1c26a817213a0b12a0be293 = $(`<div id="html_9baf2ef6d1c26a817213a0b12a0be293" style="width: 100.0%; height: 100.0%;"><b>PMGD Liquidambar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_a226fa24b94446dc63f6408ab157222b.setContent(html_9baf2ef6d1c26a817213a0b12a0be293);
+            
+        
+
+        marker_7eaea41e11aa6a1a0cd9917d1c928248.bindPopup(popup_a226fa24b94446dc63f6408ab157222b)
+        ;
+
+        
+    
+    
+            marker_7eaea41e11aa6a1a0cd9917d1c928248.bindTooltip(
+                `<div>
+                     PMGD Liquidambar · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_670e5ab19c0335b03e33c1149f1ade0b = L.marker(
+                [-32.81887429725358, -71.44009961479007],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_b44267adc98c7cef29f115eb1953cc1b = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_670e5ab19c0335b03e33c1149f1ade0b.setIcon(custom_icon_b44267adc98c7cef29f115eb1953cc1b);
+        
+    
+        var popup_39bd7ae837794d49b16b5677b83b5429 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_da3662162afa2b2d6ec871cf62c7f96b = $(`<div id="html_da3662162afa2b2d6ec871cf62c7f96b" style="width: 100.0%; height: 100.0%;"><b>PMGD Maikono</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.20 MVA</div>`)[0];
+                popup_39bd7ae837794d49b16b5677b83b5429.setContent(html_da3662162afa2b2d6ec871cf62c7f96b);
+            
+        
+
+        marker_670e5ab19c0335b03e33c1149f1ade0b.bindPopup(popup_39bd7ae837794d49b16b5677b83b5429)
+        ;
+
+        
+    
+    
+            marker_670e5ab19c0335b03e33c1149f1ade0b.bindTooltip(
+                `<div>
+                     PMGD Maikono · Solar · 3.20 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_22ba3acd16ddbcd6d0784b9d33495173 = L.marker(
+                [-33.02747013577584, -71.1497653442675],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_c710af37741df9028628e791c0f61b94 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_22ba3acd16ddbcd6d0784b9d33495173.setIcon(custom_icon_c710af37741df9028628e791c0f61b94);
+        
+    
+        var popup_3196be8abd0bf9bf1d7069fddb917d96 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a7c9440fa9b72024ef4c43151c99da8f = $(`<div id="html_a7c9440fa9b72024ef4c43151c99da8f" style="width: 100.0%; height: 100.0%;"><b>PMGD Pelumpen</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 2.80 MVA</div>`)[0];
+                popup_3196be8abd0bf9bf1d7069fddb917d96.setContent(html_a7c9440fa9b72024ef4c43151c99da8f);
+            
+        
+
+        marker_22ba3acd16ddbcd6d0784b9d33495173.bindPopup(popup_3196be8abd0bf9bf1d7069fddb917d96)
+        ;
+
+        
+    
+    
+            marker_22ba3acd16ddbcd6d0784b9d33495173.bindTooltip(
+                `<div>
+                     PMGD Pelumpen · Solar · 2.80 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4a6ed16bd35efde1fe6e8ab7940726b7 = L.marker(
+                [-33.6258294681555, -71.57746071532104],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_e353440dc52e9e354eba01700a00e35f = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_4a6ed16bd35efde1fe6e8ab7940726b7.setIcon(custom_icon_e353440dc52e9e354eba01700a00e35f);
+        
+    
+        var popup_d583925d5d8bcf293d60a65049e6b51e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44ecdd036f4fbf38e1fe0a349b9401ff = $(`<div id="html_44ecdd036f4fbf38e1fe0a349b9401ff" style="width: 100.0%; height: 100.0%;"><b>PMGD RIMINI</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_d583925d5d8bcf293d60a65049e6b51e.setContent(html_44ecdd036f4fbf38e1fe0a349b9401ff);
+            
+        
+
+        marker_4a6ed16bd35efde1fe6e8ab7940726b7.bindPopup(popup_d583925d5d8bcf293d60a65049e6b51e)
+        ;
+
+        
+    
+    
+            marker_4a6ed16bd35efde1fe6e8ab7940726b7.bindTooltip(
+                `<div>
+                     PMGD RIMINI · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c223eefc9adfa6ca0d4dbea4c01d7590 = L.marker(
+                [-32.78386308833726, -70.97218366985638],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_5f152b1b543f647aa00e345e3b71e277 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_c223eefc9adfa6ca0d4dbea4c01d7590.setIcon(custom_icon_5f152b1b543f647aa00e345e3b71e277);
+        
+    
+        var popup_98b55afeef29c10c4e6764c77ebb0a1f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_468400cca24843823c7646e8088059ff = $(`<div id="html_468400cca24843823c7646e8088059ff" style="width: 100.0%; height: 100.0%;"><b>PMGD_Yahutela</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_98b55afeef29c10c4e6764c77ebb0a1f.setContent(html_468400cca24843823c7646e8088059ff);
+            
+        
+
+        marker_c223eefc9adfa6ca0d4dbea4c01d7590.bindPopup(popup_98b55afeef29c10c4e6764c77ebb0a1f)
+        ;
+
+        
+    
+    
+            marker_c223eefc9adfa6ca0d4dbea4c01d7590.bindTooltip(
+                `<div>
+                     PMGD_Yahutela · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_30cce86ffa7dffb127782fe6a709871e = L.marker(
+                [-33.036242552621665, -71.4853689500726],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_37f997bb1e8ca4084a51452980f6de96 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_30cce86ffa7dffb127782fe6a709871e.setIcon(custom_icon_37f997bb1e8ca4084a51452980f6de96);
+        
+    
+        var popup_47c2e7f041b38536ff9afdad1f79ed71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8df32f005480ab9d583ccd5c4714d211 = $(`<div id="html_8df32f005480ab9d583ccd5c4714d211" style="width: 100.0%; height: 100.0%;"><b>PMGD_UTFSM Valparaiso_Vina_del_Mar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 0.50 MVA</div>`)[0];
+                popup_47c2e7f041b38536ff9afdad1f79ed71.setContent(html_8df32f005480ab9d583ccd5c4714d211);
+            
+        
+
+        marker_30cce86ffa7dffb127782fe6a709871e.bindPopup(popup_47c2e7f041b38536ff9afdad1f79ed71)
+        ;
+
+        
+    
+    
+            marker_30cce86ffa7dffb127782fe6a709871e.bindTooltip(
+                `<div>
+                     PMGD_UTFSM Valparaiso_Vina_del_Mar · Solar · 0.50 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b41682a6a683e4b3d351b5ede747e20 = L.marker(
+                [-32.928139365844046, -71.48802810055562],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_958e77d07ba9b06151e3612ca3fe31fb = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_4b41682a6a683e4b3d351b5ede747e20.setIcon(custom_icon_958e77d07ba9b06151e3612ca3fe31fb);
+        
+    
+        var popup_072db2db32749dd3f346dcee0f46d7f4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0647f34e8c952653e1f246d4a77b876c = $(`<div id="html_0647f34e8c952653e1f246d4a77b876c" style="width: 100.0%; height: 100.0%;"><b>PMGD_Abastible</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 0.10 MVA</div>`)[0];
+                popup_072db2db32749dd3f346dcee0f46d7f4.setContent(html_0647f34e8c952653e1f246d4a77b876c);
+            
+        
+
+        marker_4b41682a6a683e4b3d351b5ede747e20.bindPopup(popup_072db2db32749dd3f346dcee0f46d7f4)
+        ;
+
+        
+    
+    
+            marker_4b41682a6a683e4b3d351b5ede747e20.bindTooltip(
+                `<div>
+                     PMGD_Abastible · Solar · 0.10 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_da69cc76b9d0a1c1960afcd94bfbee3f = L.marker(
+                [-32.74208979300558, -70.75811979300703],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_c49c3a376b17c3033ab85014812c833e = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_da69cc76b9d0a1c1960afcd94bfbee3f.setIcon(custom_icon_c49c3a376b17c3033ab85014812c833e);
+        
+    
+        var popup_7b7d66a964eed80c73221c2fe9b26432 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08fc787c5f0c09bc0505569459edc41c = $(`<div id="html_08fc787c5f0c09bc0505569459edc41c" style="width: 100.0%; height: 100.0%;"><b>PMGD Anunuca</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_7b7d66a964eed80c73221c2fe9b26432.setContent(html_08fc787c5f0c09bc0505569459edc41c);
+            
+        
+
+        marker_da69cc76b9d0a1c1960afcd94bfbee3f.bindPopup(popup_7b7d66a964eed80c73221c2fe9b26432)
+        ;
+
+        
+    
+    
+            marker_da69cc76b9d0a1c1960afcd94bfbee3f.bindTooltip(
+                `<div>
+                     PMGD Anunuca · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d8e3a5c9288fc84f709fc8cd8824066f = L.marker(
+                [-32.72569419190343, -71.19007433254505],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_9bd633578339964b9224dc95d6493b9c = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_d8e3a5c9288fc84f709fc8cd8824066f.setIcon(custom_icon_9bd633578339964b9224dc95d6493b9c);
+        
+    
+        var popup_ab712b76d13964013bf74ca159a7066f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_15f2e71e98186f06bad03ae053153e1f = $(`<div id="html_15f2e71e98186f06bad03ae053153e1f" style="width: 100.0%; height: 100.0%;"><b>PMGD Tranque del Sol</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_ab712b76d13964013bf74ca159a7066f.setContent(html_15f2e71e98186f06bad03ae053153e1f);
+            
+        
+
+        marker_d8e3a5c9288fc84f709fc8cd8824066f.bindPopup(popup_ab712b76d13964013bf74ca159a7066f)
+        ;
+
+        
+    
+    
+            marker_d8e3a5c9288fc84f709fc8cd8824066f.bindTooltip(
+                `<div>
+                     PMGD Tranque del Sol · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1ff162ae41efcf07670a3ca51caddc56 = L.marker(
+                [-32.76677405013996, -70.96883047024666],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_8f1a26c293da887dc14339e2d06c8f4b = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_1ff162ae41efcf07670a3ca51caddc56.setIcon(custom_icon_8f1a26c293da887dc14339e2d06c8f4b);
+        
+    
+        var popup_2982528f34e2bccdbe5f66b2b95df26d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e4950a1caa14872816d68f5fdcd721ab = $(`<div id="html_e4950a1caa14872816d68f5fdcd721ab" style="width: 100.0%; height: 100.0%;"><b>PMGD Enami Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 5.40 MVA</div>`)[0];
+                popup_2982528f34e2bccdbe5f66b2b95df26d.setContent(html_e4950a1caa14872816d68f5fdcd721ab);
+            
+        
+
+        marker_1ff162ae41efcf07670a3ca51caddc56.bindPopup(popup_2982528f34e2bccdbe5f66b2b95df26d)
+        ;
+
+        
+    
+    
+            marker_1ff162ae41efcf07670a3ca51caddc56.bindTooltip(
+                `<div>
+                     PMGD Enami Solar · Solar · 5.40 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_17f7fc053d6013d7748b828422936a90 = L.marker(
+                [-33.62613800367949, -71.59984102594713],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_873dd0c6df0584bfcf5ef32a98dfc233 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_17f7fc053d6013d7748b828422936a90.setIcon(custom_icon_873dd0c6df0584bfcf5ef32a98dfc233);
+        
+    
+        var popup_819bcdb72edc40b62c1096b6cc3dbd26 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3fea0448ac0a88864bb567b85e2a1a82 = $(`<div id="html_3fea0448ac0a88864bb567b85e2a1a82" style="width: 100.0%; height: 100.0%;"><b>PMGD PESARO</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_819bcdb72edc40b62c1096b6cc3dbd26.setContent(html_3fea0448ac0a88864bb567b85e2a1a82);
+            
+        
+
+        marker_17f7fc053d6013d7748b828422936a90.bindPopup(popup_819bcdb72edc40b62c1096b6cc3dbd26)
+        ;
+
+        
+    
+    
+            marker_17f7fc053d6013d7748b828422936a90.bindTooltip(
+                `<div>
+                     PMGD PESARO · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_84d4f3615f3add047a6b10784f0676b6 = L.marker(
+                [-32.791591760329375, -71.49414185594796],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_cbab7b767c101997d1d367963c1359e0 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_84d4f3615f3add047a6b10784f0676b6.setIcon(custom_icon_cbab7b767c101997d1d367963c1359e0);
+        
+    
+        var popup_ff215d80e0fd9de14211c8ef51c6e5c4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_125581ad4dd85b52c1ed2cbd37f5b7dc = $(`<div id="html_125581ad4dd85b52c1ed2cbd37f5b7dc" style="width: 100.0%; height: 100.0%;"><b>PMGD Loncura Maitenes</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 0.01 MVA</div>`)[0];
+                popup_ff215d80e0fd9de14211c8ef51c6e5c4.setContent(html_125581ad4dd85b52c1ed2cbd37f5b7dc);
+            
+        
+
+        marker_84d4f3615f3add047a6b10784f0676b6.bindPopup(popup_ff215d80e0fd9de14211c8ef51c6e5c4)
+        ;
+
+        
+    
+    
+            marker_84d4f3615f3add047a6b10784f0676b6.bindTooltip(
+                `<div>
+                     PMGD Loncura Maitenes · Solar · 0.01 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_12b5ca99ffd74babcffb89b75f310af0 = L.marker(
+                [-32.92440060539366, -71.38047238694534],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_4364c414d40d89988a40473adc875903 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_12b5ca99ffd74babcffb89b75f310af0.setIcon(custom_icon_4364c414d40d89988a40473adc875903);
+        
+    
+        var popup_7e3072fbbeb5240d81e48c475045b006 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fa9735691ca726ecfddb4b89b2104199 = $(`<div id="html_fa9735691ca726ecfddb4b89b2104199" style="width: 100.0%; height: 100.0%;"><b>PMGD Central Tabolango</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_7e3072fbbeb5240d81e48c475045b006.setContent(html_fa9735691ca726ecfddb4b89b2104199);
+            
+        
+
+        marker_12b5ca99ffd74babcffb89b75f310af0.bindPopup(popup_7e3072fbbeb5240d81e48c475045b006)
+        ;
+
+        
+    
+    
+            marker_12b5ca99ffd74babcffb89b75f310af0.bindTooltip(
+                `<div>
+                     PMGD Central Tabolango · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_487a2375050dff9b89c97af39fd91365 = L.marker(
+                [-32.754406157552616, -70.55981143882447],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_c3e46d23453c3cd44b16b53f3ec6b135 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_487a2375050dff9b89c97af39fd91365.setIcon(custom_icon_c3e46d23453c3cd44b16b53f3ec6b135);
+        
+    
+        var popup_fccaa94d7d19c6f2dd5f6e82069f62f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1254e2180f94a37387cf4c12664f64b2 = $(`<div id="html_1254e2180f94a37387cf4c12664f64b2" style="width: 100.0%; height: 100.0%;"><b>PMGD El Triunfo</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_fccaa94d7d19c6f2dd5f6e82069f62f6.setContent(html_1254e2180f94a37387cf4c12664f64b2);
+            
+        
+
+        marker_487a2375050dff9b89c97af39fd91365.bindPopup(popup_fccaa94d7d19c6f2dd5f6e82069f62f6)
+        ;
+
+        
+    
+    
+            marker_487a2375050dff9b89c97af39fd91365.bindTooltip(
+                `<div>
+                     PMGD El Triunfo · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_66d3f603696f81e3e34c6a53f8ea9b37 = L.marker(
+                [-32.93464739429528, -71.26644540611669],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_a99002ad80b32f12f45ccee5894e3d25 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_66d3f603696f81e3e34c6a53f8ea9b37.setIcon(custom_icon_a99002ad80b32f12f45ccee5894e3d25);
+        
+    
+        var popup_38255af6f556d6de5e860667dbd9b4c4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0f9eaa34d468dbfb063b2ed677b46de6 = $(`<div id="html_0f9eaa34d468dbfb063b2ed677b46de6" style="width: 100.0%; height: 100.0%;"><b>PMGD San Isidro X2</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 9.00 MVA</div>`)[0];
+                popup_38255af6f556d6de5e860667dbd9b4c4.setContent(html_0f9eaa34d468dbfb063b2ed677b46de6);
+            
+        
+
+        marker_66d3f603696f81e3e34c6a53f8ea9b37.bindPopup(popup_38255af6f556d6de5e860667dbd9b4c4)
+        ;
+
+        
+    
+    
+            marker_66d3f603696f81e3e34c6a53f8ea9b37.bindTooltip(
+                `<div>
+                     PMGD San Isidro X2 · Solar · 9.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_82e5cc6f8940acf791cef2cfdff60fbe = L.marker(
+                [-32.77128440755893, -70.72806038152002],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_bfcc71541268e574f682632044bdbd3b = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_82e5cc6f8940acf791cef2cfdff60fbe.setIcon(custom_icon_bfcc71541268e574f682632044bdbd3b);
+        
+    
+        var popup_c03e6d81785c33306d473651f1795bfa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c0acefdab09dc3e532d6e31a33fa9463 = $(`<div id="html_c0acefdab09dc3e532d6e31a33fa9463" style="width: 100.0%; height: 100.0%;"><b>PMGD Mauco Solar</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 6.00 MVA</div>`)[0];
+                popup_c03e6d81785c33306d473651f1795bfa.setContent(html_c0acefdab09dc3e532d6e31a33fa9463);
+            
+        
+
+        marker_82e5cc6f8940acf791cef2cfdff60fbe.bindPopup(popup_c03e6d81785c33306d473651f1795bfa)
+        ;
+
+        
+    
+    
+            marker_82e5cc6f8940acf791cef2cfdff60fbe.bindTooltip(
+                `<div>
+                     PMGD Mauco Solar · Solar · 6.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_25c4ce12f6efb235bd3b0977f3b942b9 = L.marker(
+                [-32.93605556934063, -71.34313847458627],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_b8cbf447b82777daabc51530799fa2e9 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_25c4ce12f6efb235bd3b0977f3b942b9.setIcon(custom_icon_b8cbf447b82777daabc51530799fa2e9);
+        
+    
+        var popup_ca2d51babea7eebff6e7b9408bd99c79 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a72ed981f028d1ef9b520ff672cc936 = $(`<div id="html_4a72ed981f028d1ef9b520ff672cc936" style="width: 100.0%; height: 100.0%;"><b>PMGD Dona Berta</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 3.00 MVA</div>`)[0];
+                popup_ca2d51babea7eebff6e7b9408bd99c79.setContent(html_4a72ed981f028d1ef9b520ff672cc936);
+            
+        
+
+        marker_25c4ce12f6efb235bd3b0977f3b942b9.bindPopup(popup_ca2d51babea7eebff6e7b9408bd99c79)
+        ;
+
+        
+    
+    
+            marker_25c4ce12f6efb235bd3b0977f3b942b9.bindTooltip(
+                `<div>
+                     PMGD Dona Berta · Solar · 3.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3f4e4bd8e989d24ed1bd43e9242a71d4 = L.marker(
+                [-32.813570324891465, -71.40837172769474],
+                {
+}
+            ).addTo(feature_group_55d3d149da6054fa49bac5e3bdf00e9a);
+        
+    
+        var custom_icon_6d209d86608a4fce58dc3f0a0168aa86 = L.icon({
+  "iconUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2742%27%20height%3D%2742%27%20viewBox%3D%270%200%2042%2042%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%2720.0%27%20fill%3D%27white%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFB000%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2721.0%27%20cy%3D%2721.0%27%20r%3D%277.56%27%20fill%3D%27%23FFB000%27%20opacity%3D%270.15%27/%3E%3C/g%3E%3C/svg%3E",
+  "iconSize": [42, 42],
+  "iconAnchor": [21, 21],
+});
+        marker_3f4e4bd8e989d24ed1bd43e9242a71d4.setIcon(custom_icon_6d209d86608a4fce58dc3f0a0168aa86);
+        
+    
+        var popup_21a384af69f0cde9582021c24a2e5825 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74c9beabfba56e802d1d40ae8b5b3f11 = $(`<div id="html_74c9beabfba56e802d1d40ae8b5b3f11" style="width: 100.0%; height: 100.0%;"><b>PMGD PV Valle Alegre</b><br><b>Tipo:</b> Solar<br><b>Capacidad:</b> 0.00 MVA</div>`)[0];
+                popup_21a384af69f0cde9582021c24a2e5825.setContent(html_74c9beabfba56e802d1d40ae8b5b3f11);
+            
+        
+
+        marker_3f4e4bd8e989d24ed1bd43e9242a71d4.bindPopup(popup_21a384af69f0cde9582021c24a2e5825)
+        ;
+
+        
+    
+    
+            marker_3f4e4bd8e989d24ed1bd43e9242a71d4.bindTooltip(
+                `<div>
+                     PMGD PV Valle Alegre · Solar · 0.00 MVA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_55d3d149da6054fa49bac5e3bdf00e9a.addTo(map_0b52808eb375288533d35dfe54449110);
+        
+    
+            var feature_group_12edcd4081e9c70364929419f18b08ef = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_86f9b7ac5c1a0ac24392bf070b3e651a = L.marker(
+                [-32.83572976032173, -70.54143859137803],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_60f91bc51169955109250c0c0647e396 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#0077FF;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Sauce_Andes\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_86f9b7ac5c1a0ac24392bf070b3e651a.setIcon(div_icon_60f91bc51169955109250c0c0647e396);
+        
+    
+            var marker_0a502c37ac576a2ebc37b9d5d017ba3f = L.marker(
+                [-32.556637948217414, -70.69019915112965],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_53823e08d2133ca9dbcd5e14cc222289 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#0077FF;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_El_Tartaro\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_0a502c37ac576a2ebc37b9d5d017ba3f.setIcon(div_icon_53823e08d2133ca9dbcd5e14cc222289);
+        
+    
+            var marker_5abaca24be9f0f87edfbbb0f557cca77 = L.marker(
+                [-33.08774681347025, -71.63946055072346],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_82cb16e3c2864b64d955c370b01b6f6f = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FF3B30;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Central_El_Molle\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_5abaca24be9f0f87edfbbb0f557cca77.setIcon(div_icon_82cb16e3c2864b64d955c370b01b6f6f);
+        
+    
+            var marker_16b1bb5e160362512b90bbf7f19daa66 = L.marker(
+                [-33.12906781980157, -71.55591596039275],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_fd3cb2de27976b4dcad6d0746c2b5bbf = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#6E6E6E;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Curauma\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_16b1bb5e160362512b90bbf7f19daa66.setIcon(div_icon_fd3cb2de27976b4dcad6d0746c2b5bbf);
+        
+    
+            var marker_e76403a05293ea98391fb3f2325cb0aa = L.marker(
+                [-32.70996794835028, -70.92704872686362],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_e52f6df5820d42124492f88974cbf924 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Central_Fotovoltaica_\u00d1ilhue\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_e76403a05293ea98391fb3f2325cb0aa.setIcon(div_icon_e52f6df5820d42124492f88974cbf924);
+        
+    
+            var marker_6bcc7a71e2e650d20bc59ac6c8083107 = L.marker(
+                [-32.7437444925735, -70.78470058812054],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_55b90c10c48d47f60680baf75ef0a2a8 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#6E6E6E;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Central_Cortes\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_6bcc7a71e2e650d20bc59ac6c8083107.setIcon(div_icon_55b90c10c48d47f60680baf75ef0a2a8);
+        
+    
+            var marker_e609dd9125a57fe2c0370ace4545ae2d = L.marker(
+                [-32.72370238708833, -70.72101658781493],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_7c06ee5b15e8dbf778a0503811f64695 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Parque_Fotovoltaico_La_Hormiga\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_e609dd9125a57fe2c0370ace4545ae2d.setIcon(div_icon_7c06ee5b15e8dbf778a0503811f64695);
+        
+    
+            var marker_87bffae76630a6b40cec9484d37e993a = L.marker(
+                [-32.855735982667724, -71.2394948253095],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_77b2a6b17af47f25e1a326c4ff2ec4d2 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Parque_Solar_El_Boco\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_87bffae76630a6b40cec9484d37e993a.setIcon(div_icon_77b2a6b17af47f25e1a326c4ff2ec4d2);
+        
+    
+            var marker_7a048d6a36155172f2b4072fcd9da48c = L.marker(
+                [-32.92896410641624, -71.4922246895154],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_f2570bd80243dc4adbf016190af367cb = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FF3B30;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Lipigas_Concon\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_7a048d6a36155172f2b4072fcd9da48c.setIcon(div_icon_f2570bd80243dc4adbf016190af367cb);
+        
+    
+            var marker_2ef2e349daa8626153ada3d0a0ca5d7e = L.marker(
+                [-33.1531753477796, -71.3059355711163],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_b0381b5971c202fef2c81f95bbee5bd3 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Los_Perales_I\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_2ef2e349daa8626153ada3d0a0ca5d7e.setIcon(div_icon_b0381b5971c202fef2c81f95bbee5bd3);
+        
+    
+            var marker_5a387f990f303c926f9c5fad3e5622cb = L.marker(
+                [-32.79915643314085, -71.05816968308713],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_cb758412ddd62041d3975e080bb492df = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Parque_Fotovoltaico_Ocoa\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_5a387f990f303c926f9c5fad3e5622cb.setIcon(div_icon_cb758412ddd62041d3975e080bb492df);
+        
+    
+            var marker_22a80adb4c8a1a8d497aff21d4a4f2e4 = L.marker(
+                [-32.89456789203439, -70.67668545978385],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_a3eb5efde64e5f83d017f53200e0ff23 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Santuario_Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_22a80adb4c8a1a8d497aff21d4a4f2e4.setIcon(div_icon_a3eb5efde64e5f83d017f53200e0ff23);
+        
+    
+            var marker_de188aed8e866536f6ba163c55715f49 = L.marker(
+                [-32.78366273871972, -70.97209119027406],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_88d1342c9b9a65c37eb070c8ea0d39c1 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Tucuquere\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_de188aed8e866536f6ba163c55715f49.setIcon(div_icon_88d1342c9b9a65c37eb070c8ea0d39c1);
+        
+    
+            var marker_fbd56d76af94bc0b3475e286f8d9ffed = L.marker(
+                [-32.90295927491462, -70.26787950782597],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_e6473e8753c82cdbd1f09bb7635d1fcc = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#0077FF;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Juncalito\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_fbd56d76af94bc0b3475e286f8d9ffed.setIcon(div_icon_e6473e8753c82cdbd1f09bb7635d1fcc);
+        
+    
+            var marker_5650831c66f180eda0d3b09ff8cab610 = L.marker(
+                [-32.72790011857392, -70.73992139376269],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_ffd009809097c9c215aa645e9b6e89b8 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Encon_Solar_I\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_5650831c66f180eda0d3b09ff8cab610.setIcon(div_icon_ffd009809097c9c215aa645e9b6e89b8);
+        
+    
+            var marker_faca135c79ba3da24c95ad08f06fc719 = L.marker(
+                [-32.88310910315567, -70.61219363647261],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_514a09337ca1f340b74c9fb3e00499be = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Calle_Larga_1\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_faca135c79ba3da24c95ad08f06fc719.setIcon(div_icon_514a09337ca1f340b74c9fb3e00499be);
+        
+    
+            var marker_160c2121c16139c9e397f8283d2d7b8e = L.marker(
+                [-32.80346050443773, -70.91207818921237],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_4bfa4debdb034aeee29aebf7f5c1e2a1 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Pedreros_Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_160c2121c16139c9e397f8283d2d7b8e.setIcon(div_icon_4bfa4debdb034aeee29aebf7f5c1e2a1);
+        
+    
+            var marker_4e96f3a165a8f2a37230eb095353663b = L.marker(
+                [-32.852813732876506, -71.22545413222667],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_36a6ebc5635a28ab31164b16c2940c67 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FF3B30;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Biocruz_Generacion\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_4e96f3a165a8f2a37230eb095353663b.setIcon(div_icon_36a6ebc5635a28ab31164b16c2940c67);
+        
+    
+            var marker_e00f07e2555aa50f88376d3897d07460 = L.marker(
+                [-32.853230256224734, -70.71165626944787],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_87f61fba56fc9917ad03df3bbbb2c846 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Casuto_Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_e00f07e2555aa50f88376d3897d07460.setIcon(div_icon_87f61fba56fc9917ad03df3bbbb2c846);
+        
+    
+            var marker_2fa27eaf19bc546cf621e562cacc87b8 = L.marker(
+                [-32.77789799997732, -70.81560490113989],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_dc1c4a9c2af552e9dec4c48602e12f99 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Parque_Fotovoltaico_Panquehue\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_2fa27eaf19bc546cf621e562cacc87b8.setIcon(div_icon_dc1c4a9c2af552e9dec4c48602e12f99);
+        
+    
+            var marker_f26873f3bfec052f5b742caa0b12c7ed = L.marker(
+                [-32.79470414072311, -70.8724272159554],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_0bc4cb1fccbb0291db7612ce38dd710e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Cruz_Solar_I\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_f26873f3bfec052f5b742caa0b12c7ed.setIcon(div_icon_0bc4cb1fccbb0291db7612ce38dd710e);
+        
+    
+            var marker_ddb107cb037cb51042b55618ba317247 = L.marker(
+                [-32.724221333561566, -70.72075855740059],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_04c3370f19e73f17c7a8296842d81afd = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FF3B30;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Generadora_La_Hormiga\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_ddb107cb037cb51042b55618ba317247.setIcon(div_icon_04c3370f19e73f17c7a8296842d81afd);
+        
+    
+            var marker_1c7636a40c5beecfaba36775c4fbeed0 = L.marker(
+                [-32.68621880149709, -70.62382358335844],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_17e1e9cd7a9333b1636d4fca96f3f252 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Jahuel\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_1c7636a40c5beecfaba36775c4fbeed0.setIcon(div_icon_17e1e9cd7a9333b1636d4fca96f3f252);
+        
+    
+            var marker_c31b9b4f568b981eb2b44a6d44454efc = L.marker(
+                [-32.9542558172657, -70.68652063888571],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_7e37115e6b1c2518392b5031bf5ce432 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Los_Libertadores\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_c31b9b4f568b981eb2b44a6d44454efc.setIcon(div_icon_7e37115e6b1c2518392b5031bf5ce432);
+        
+    
+            var marker_d08370dd952b92b76901c39ac7ef1e8b = L.marker(
+                [-32.73960450972409, -70.96231073127784],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_1d7a831e7c6468251d8597301694f813 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Parque _Solar_CATEMU\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_d08370dd952b92b76901c39ac7ef1e8b.setIcon(div_icon_1d7a831e7c6468251d8597301694f813);
+        
+    
+            var marker_8da0e181e09f5144e4e3fb56a24e6a85 = L.marker(
+                [-32.78244840663972, -70.7107768013714],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_c35f912fb5508b7ae9063ab54e158c06 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_KONDA\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_8da0e181e09f5144e4e3fb56a24e6a85.setIcon(div_icon_c35f912fb5508b7ae9063ab54e158c06);
+        
+    
+            var marker_6a1a90cc1ab2575292478594305f4e3c = L.marker(
+                [-32.77145723541892, -70.96261855054445],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_633492f2ed838cdb35c818f67d666445 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_GR_Rodeo\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_6a1a90cc1ab2575292478594305f4e3c.setIcon(div_icon_633492f2ed838cdb35c818f67d666445);
+        
+    
+            var marker_7efdbb4531ab291126eea87c22e7524e = L.marker(
+                [-32.72827118114723, -70.58937484362522],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_d44e4cf66302200bf4ed8e66f19639b7 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Catan_Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_7efdbb4531ab291126eea87c22e7524e.setIcon(div_icon_d44e4cf66302200bf4ed8e66f19639b7);
+        
+    
+            var marker_afbe6507c290465001f2c25a60df9c14 = L.marker(
+                [-32.85488452554308, -71.22649696938208],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_7690e6bfb89c40720664c81d72b28aaa = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FF3B30;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Tomaval_Generacion\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_afbe6507c290465001f2c25a60df9c14.setIcon(div_icon_7690e6bfb89c40720664c81d72b28aaa);
+        
+    
+            var marker_a0bcb20895e78b04385f0e960a25e1e0 = L.marker(
+                [-32.70528578416675, -70.61953345833044],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_39787402f345fbb869ef194a382d28f6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Filomena Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_a0bcb20895e78b04385f0e960a25e1e0.setIcon(div_icon_39787402f345fbb869ef194a382d28f6);
+        
+    
+            var marker_d3181de9a484f4b6f0590e3eabcfb9d8 = L.marker(
+                [-32.799073348386095, -71.05807860829196],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_c0cf439524e6975dda75c1f777c6445d = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Los Tilos\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_d3181de9a484f4b6f0590e3eabcfb9d8.setIcon(div_icon_c0cf439524e6975dda75c1f777c6445d);
+        
+    
+            var marker_39786741e1ef97290d361a856340faef = L.marker(
+                [-32.84915162894244, -70.95798698577428],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_43fbec2242b61b1cc6319ed0437b4d2a = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_LLayllay_2\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_39786741e1ef97290d361a856340faef.setIcon(div_icon_43fbec2242b61b1cc6319ed0437b4d2a);
+        
+    
+            var marker_3f8f3fea64030fe75ccd68c4fdb8a5ea = L.marker(
+                [-32.654887830849155, -70.69273625426035],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_5c1400f8d22deeed0f942e16319bf908 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_SLK_808\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3f8f3fea64030fe75ccd68c4fdb8a5ea.setIcon(div_icon_5c1400f8d22deeed0f942e16319bf908);
+        
+    
+            var marker_4e92f10f21ce9afb4d5093b5ecedcdea = L.marker(
+                [-32.84223082441815, -70.54136664720995],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_e59f571467be08e8ab961f0e5c402128 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD El Sauce\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_4e92f10f21ce9afb4d5093b5ecedcdea.setIcon(div_icon_e59f571467be08e8ab961f0e5c402128);
+        
+    
+            var marker_d20249df8e138a69abbf421ad6865c56 = L.marker(
+                [-33.03765238582109, -71.30228093719217],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_7d91eba7c6669c0f28a6843cd5a34f3e = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Villa Alemana\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_d20249df8e138a69abbf421ad6865c56.setIcon(div_icon_7d91eba7c6669c0f28a6843cd5a34f3e);
+        
+    
+            var marker_cef8930bf439391e87676b48c5c9d4e1 = L.marker(
+                [-32.88836882303663, -70.53080680541319],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_280b63a81c95f2acccfb89935b0f8d6c = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Nueva Rexner\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_cef8930bf439391e87676b48c5c9d4e1.setIcon(div_icon_280b63a81c95f2acccfb89935b0f8d6c);
+        
+    
+            var marker_67f486da42fa4ff4d9a646907c4e430b = L.marker(
+                [-32.88421974666981, -70.5283409300962],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_71d57302d55ccfd50874f83dbb739a81 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Las Tortolas del Verano\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_67f486da42fa4ff4d9a646907c4e430b.setIcon(div_icon_71d57302d55ccfd50874f83dbb739a81);
+        
+    
+            var marker_5b9fe5f17317fe39f1425427769c7581 = L.marker(
+                [-32.86399784697865, -70.99089512446123],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_e175283f8b3926326a0f5cc9f195559a = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Manao\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_5b9fe5f17317fe39f1425427769c7581.setIcon(div_icon_e175283f8b3926326a0f5cc9f195559a);
+        
+    
+            var marker_53512fb772fe337f2ea0036faba6e585 = L.marker(
+                [-33.09306916645446, -71.59000756580812],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_3b803b7a758fdbda54bfe449eb31542b = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#6E6E6E;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD EGIDO\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_53512fb772fe337f2ea0036faba6e585.setIcon(div_icon_3b803b7a758fdbda54bfe449eb31542b);
+        
+    
+            var marker_3fb4f424b2eb363ad76d38b5bdef823f = L.marker(
+                [-32.836841359950284, -70.99888144968924],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_a4d652fd829e11b142f9e45c30798a16 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Parque Valparaiso\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3fb4f424b2eb363ad76d38b5bdef823f.setIcon(div_icon_a4d652fd829e11b142f9e45c30798a16);
+        
+    
+            var marker_fc470fc82a41448929d51ced8921200c = L.marker(
+                [-32.84614857260294, -70.9719472946087],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_2aff5e68e1e7907d8dded4b43b4e6f53 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Helios\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_fc470fc82a41448929d51ced8921200c.setIcon(div_icon_2aff5e68e1e7907d8dded4b43b4e6f53);
+        
+    
+            var marker_4db80f4411d1e139cd815388f1e28a0f = L.marker(
+                [-32.91354684107612, -71.3952785211207],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_4db34ea2d318d15097c35791c886965b = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Lliu Lliu\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_4db80f4411d1e139cd815388f1e28a0f.setIcon(div_icon_4db34ea2d318d15097c35791c886965b);
+        
+    
+            var marker_de03d3a1e1b8367a02e61cff36a5966c = L.marker(
+                [-32.95822990231637, -71.22940162264246],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_dcbc501c356f6e0111d762938c532560 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Palto\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_de03d3a1e1b8367a02e61cff36a5966c.setIcon(div_icon_dcbc501c356f6e0111d762938c532560);
+        
+    
+            var marker_52e71adc3b857960d9850a1b6b0015d7 = L.marker(
+                [-32.74156984993801, -70.77959509115989],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_210ec3b034cc66dbb1cd2e859416fd0c = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Escorial\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_52e71adc3b857960d9850a1b6b0015d7.setIcon(div_icon_210ec3b034cc66dbb1cd2e859416fd0c);
+        
+    
+            var marker_0efaf066e1d8c4be8c9598da8785127e = L.marker(
+                [-32.765845590431574, -70.97946202776572],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_74a681faf4f2dea1bc79886b85ca544c = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Parque El Huaso\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_0efaf066e1d8c4be8c9598da8785127e.setIcon(div_icon_74a681faf4f2dea1bc79886b85ca544c);
+        
+    
+            var marker_3e7f0ca65638bd76d9bd5a03db7cf574 = L.marker(
+                [-32.66159692726335, -70.69066786293604],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_4d2d5c85c87d97eae258e741c46cea32 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD SLK CB9\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3e7f0ca65638bd76d9bd5a03db7cf574.setIcon(div_icon_4d2d5c85c87d97eae258e741c46cea32);
+        
+    
+            var marker_7f82eaa46647bb9d8ed18f4746b3a410 = L.marker(
+                [-32.7623914580133, -71.18195763916832],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_3b757ace9f1edff72d491d124ad07457 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Los Canones\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_7f82eaa46647bb9d8ed18f4746b3a410.setIcon(div_icon_3b757ace9f1edff72d491d124ad07457);
+        
+    
+            var marker_a110d24fe235135b13502933375383ba = L.marker(
+                [-33.01943943335208, -71.26955759481385],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_2c71c6c9e15553ef24abe8758a148a33 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD San Alfonso\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_a110d24fe235135b13502933375383ba.setIcon(div_icon_2c71c6c9e15553ef24abe8758a148a33);
+        
+    
+            var marker_c9e73129cc2d1344cd443351cde6f935 = L.marker(
+                [-33.09254525142666, -71.36427582564261],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_58cbdfbbd5a102c7e283f6282207b3e6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Villa Moscoso\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_c9e73129cc2d1344cd443351cde6f935.setIcon(div_icon_58cbdfbbd5a102c7e283f6282207b3e6);
+        
+    
+            var marker_9e98698eed9f1a5b619ed1773e710445 = L.marker(
+                [-32.82880601242091, -70.53904011399999],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_733220c9304322449d2c83a284f00221 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Liquidambar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_9e98698eed9f1a5b619ed1773e710445.setIcon(div_icon_733220c9304322449d2c83a284f00221);
+        
+    
+            var marker_727e5534a5f07072fd268f3f10584a96 = L.marker(
+                [-32.81887429725358, -71.44009961479007],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_e49a018eafabff41a7e5c5e293d2eb70 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Maikono\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_727e5534a5f07072fd268f3f10584a96.setIcon(div_icon_e49a018eafabff41a7e5c5e293d2eb70);
+        
+    
+            var marker_4950cfee2d889d1d8678d866beacca53 = L.marker(
+                [-33.02747013577584, -71.1497653442675],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_31623a40fe1e2b47ecae80a2ffb3d050 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Pelumpen\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_4950cfee2d889d1d8678d866beacca53.setIcon(div_icon_31623a40fe1e2b47ecae80a2ffb3d050);
+        
+    
+            var marker_a8ef5ac5e47694fa5152cdcdb739b3e6 = L.marker(
+                [-33.6258294681555, -71.57746071532104],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_44599553f65b17e517fceb5c0b60aca6 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD RIMINI\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_a8ef5ac5e47694fa5152cdcdb739b3e6.setIcon(div_icon_44599553f65b17e517fceb5c0b60aca6);
+        
+    
+            var marker_4e9b68b9806dceb75f88a9e621cc9bf1 = L.marker(
+                [-32.78386308833726, -70.97218366985638],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_1eba068493d5dd57a3ddaa8b8a902851 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Yahutela\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_4e9b68b9806dceb75f88a9e621cc9bf1.setIcon(div_icon_1eba068493d5dd57a3ddaa8b8a902851);
+        
+    
+            var marker_20eff611c5d3f008627856b735235cb7 = L.marker(
+                [-33.036242552621665, -71.4853689500726],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_af027601f3e5521aa8a00937256174a1 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_UTFSM Valparaiso_Vina_del_Mar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_20eff611c5d3f008627856b735235cb7.setIcon(div_icon_af027601f3e5521aa8a00937256174a1);
+        
+    
+            var marker_5d7fa800cc4981bb2514d6d005a40569 = L.marker(
+                [-32.928139365844046, -71.48802810055562],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_fffbea1705841510cd6419af602ecc11 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD_Abastible\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_5d7fa800cc4981bb2514d6d005a40569.setIcon(div_icon_fffbea1705841510cd6419af602ecc11);
+        
+    
+            var marker_85512d270edc729ee99ec08eb3963386 = L.marker(
+                [-32.74208979300558, -70.75811979300703],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_17f37801ba403631fb927f8f7333e2b5 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Anunuca\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_85512d270edc729ee99ec08eb3963386.setIcon(div_icon_17f37801ba403631fb927f8f7333e2b5);
+        
+    
+            var marker_3e5d953ed341af5ae75684b86259dcb7 = L.marker(
+                [-32.72569419190343, -71.19007433254505],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_1118bab0fb430fd512290743ea660674 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Tranque del Sol\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3e5d953ed341af5ae75684b86259dcb7.setIcon(div_icon_1118bab0fb430fd512290743ea660674);
+        
+    
+            var marker_cbefde6763ddd154065a96570f12d3c0 = L.marker(
+                [-32.76677405013996, -70.96883047024666],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_5ba93060dc4db34cca14b43c5ecb8a63 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Enami Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_cbefde6763ddd154065a96570f12d3c0.setIcon(div_icon_5ba93060dc4db34cca14b43c5ecb8a63);
+        
+    
+            var marker_3bfb9806057dcbfdb9e8f3b18aeecff9 = L.marker(
+                [-33.62613800367949, -71.59984102594713],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_2b4cbdfdd32a2ee848a149bc9ffd54c4 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD PESARO\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3bfb9806057dcbfdb9e8f3b18aeecff9.setIcon(div_icon_2b4cbdfdd32a2ee848a149bc9ffd54c4);
+        
+    
+            var marker_23ff0f93c476a7928b16d660b8914298 = L.marker(
+                [-32.791591760329375, -71.49414185594796],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_5f0578a95e61ce13317951990c8d264c = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Loncura Maitenes\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_23ff0f93c476a7928b16d660b8914298.setIcon(div_icon_5f0578a95e61ce13317951990c8d264c);
+        
+    
+            var marker_197b12b4f1224b4c0f8022f29792726d = L.marker(
+                [-32.92440060539366, -71.38047238694534],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_cf9e1a685567b81861a35ab4330030f5 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Central Tabolango\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_197b12b4f1224b4c0f8022f29792726d.setIcon(div_icon_cf9e1a685567b81861a35ab4330030f5);
+        
+    
+            var marker_961ad2509609c2b75e18898db0a5ed4c = L.marker(
+                [-32.754406157552616, -70.55981143882447],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_6a6ea3ecf1570ab17597251b79fca246 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD El Triunfo\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_961ad2509609c2b75e18898db0a5ed4c.setIcon(div_icon_6a6ea3ecf1570ab17597251b79fca246);
+        
+    
+            var marker_e19c261f1804a7fce1860a4125263eac = L.marker(
+                [-32.93464739429528, -71.26644540611669],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_5924ea973d055825d89c1353d3069eb4 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD San Isidro X2\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_e19c261f1804a7fce1860a4125263eac.setIcon(div_icon_5924ea973d055825d89c1353d3069eb4);
+        
+    
+            var marker_b0524a32070446d0d684f2f3bdc88ea1 = L.marker(
+                [-32.77128440755893, -70.72806038152002],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_cd0fe1a9f0c2ec613670344d70ec4123 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Mauco Solar\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_b0524a32070446d0d684f2f3bdc88ea1.setIcon(div_icon_cd0fe1a9f0c2ec613670344d70ec4123);
+        
+    
+            var marker_3259c49cbcf0537321a5ad836471d3c8 = L.marker(
+                [-32.93605556934063, -71.34313847458627],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_9c3bf8590e203d68a668d4f8a7ac41eb = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD Dona Berta\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_3259c49cbcf0537321a5ad836471d3c8.setIcon(div_icon_9c3bf8590e203d68a668d4f8a7ac41eb);
+        
+    
+            var marker_2acfccbac6195d3b65ff0e096ba95998 = L.marker(
+                [-32.813570324891465, -71.40837172769474],
+                {
+}
+            ).addTo(feature_group_12edcd4081e9c70364929419f18b08ef);
+        
+    
+            var div_icon_9e4cd08ceb686a9134d2f7931c76a547 = L.divIcon({
+  "html": "\u003cdiv style=\u0027font-size:12px;font-weight:700;color:#FFB000;text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff ;\u0027\u003ePMGD PV Valle Alegre\u003c/div\u003e",
+  "iconSize": [180, 24],
+  "iconAnchor": [0, -10],
+  "className": "empty",
+});
+            marker_2acfccbac6195d3b65ff0e096ba95998.setIcon(div_icon_9e4cd08ceb686a9134d2f7931c76a547);
+        
+    
+            var layer_control_d6ade70cccb9c049ace47d7b9f164a47_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_d91da46730001b69bb91d27c34a4186b,
+                },
+                overlays :  {
+                    "Diesel" : feature_group_5cd4a6ccc348424bf546e6f2cee4609e,
+                    "Gas" : feature_group_f971ed73dd40991feb03c0a2832447a0,
+                    "Hidraulico" : feature_group_c514e66c21580130db69f05817b0e873,
+                    "Solar" : feature_group_55d3d149da6054fa49bac5e3bdf00e9a,
+                    "Etiquetas (ON/OFF)" : feature_group_12edcd4081e9c70364929419f18b08ef,
+                },
+            };
+            let layer_control_d6ade70cccb9c049ace47d7b9f164a47 = L.control.layers(
+                layer_control_d6ade70cccb9c049ace47d7b9f164a47_layers.base_layers,
+                layer_control_d6ade70cccb9c049ace47d7b9f164a47_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0b52808eb375288533d35dfe54449110);
+
+        
+</script>
+</html>
